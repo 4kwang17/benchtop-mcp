@@ -1,0 +1,118 @@
+/* benchtop viewer: a machinist's bench at night under one work lamp, a lab
+   notebook lying along the left edge, and drafting-style annotations. */
+:root {
+  --shop: #110f0d;
+  --chalk: #ece4d2;
+  --chalk-dim: rgba(236, 228, 210, 0.55);
+  --amber: #f2b35b;
+  --paper: #f2ead8;
+  --paper-edge: #d9cdb2;
+  --grid: rgba(64, 104, 150, 0.16);
+  --margin: rgba(178, 52, 44, 0.55);
+  --ink: #22304d;
+  --ink-soft: #4b5878;
+  --red-ink: #a5281e;
+  --serif: "Palatino Linotype", Palatino, "URW Palladio L", P052, "Book Antiqua", Georgia, serif;
+  --narrow: "Arial Narrow", "Liberation Sans Narrow", "Nimbus Sans Narrow", "Helvetica Neue", Arial, sans-serif;
+  --nb-width: 330px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--shop); overflow: hidden; }
+
+#stage {
+  position: fixed;
+  inset: 0 0 0 calc(var(--nb-width) - 14px);
+  background: radial-gradient(120% 90% at 60% 35%, #221c16 0%, #15120f 55%, #0b0a09 100%);
+}
+#gl, #ink { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#ink { pointer-events: none; }
+
+/* ------------------------------------------------------------ notebook -- */
+#notebook {
+  position: fixed;
+  z-index: 2;
+  top: 0; bottom: 0; left: 0;
+  width: var(--nb-width);
+  padding: 26px 34px 18px 52px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--paper-edge) transparent;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 21px;
+  background:
+    linear-gradient(90deg, transparent 39px, var(--margin) 39px, var(--margin) 40px, transparent 40px),
+    repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 21px),
+    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 21px),
+    var(--paper);
+  background-attachment: local;
+  box-shadow: 6px 0 22px rgba(0, 0, 0, 0.55), inset -1px 0 0 var(--paper-edge);
+  font-variant-numeric: tabular-nums;
+}
+#notebook .spiral {
+  position: fixed;
+  top: 0; bottom: 0;
+  left: calc(var(--nb-width) - 18px);
+  width: 22px;
+  background: radial-gradient(circle at 50% 50%, #0f0d0b 0 4px, #8b8478 4px 5.5px, transparent 6px) 0 6px / 22px 21px repeat-y;
+  pointer-events: none;
+}
+#notebook h1 {
+  margin: 0;
+  font-weight: normal;
+  font-style: italic;
+  font-size: 27px;
+  line-height: 42px;
+  letter-spacing: 0.2px;
+}
+#notebook .dateline { margin: 0 0 21px; color: var(--ink-soft); font-style: italic; }
+#notebook .dateline span + span::before { content: " \00B7  "; }
+#objective { margin: 0 0 21px; }
+#objective h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: bold;
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--margin);
+  text-underline-offset: 3px;
+}
+#objective p { margin: 0; }
+#entries { list-style: none; margin: 0; padding: 0; }
+#entries li { margin: 0 0 21px; position: relative; }
+#entries .head { color: var(--ink-soft); font-style: italic; }
+#entries .no { font-style: normal; font-weight: bold; color: var(--ink); margin-right: 6px; }
+#entries .call { overflow-wrap: anywhere; }
+#entries .call b { font-style: italic; }
+#entries .res { padding-left: 14px; text-indent: -14px; overflow-wrap: anywhere; }
+#entries li.err .res { color: var(--red-ink); }
+#entries li.fresh { animation: ink 1.4s ease-out; }
+@keyframes ink { from { color: #6f86c2; } to { color: inherit; } }
+#notebook .hint { color: var(--ink-soft); font-style: italic; }
+
+/* --------------------------------------------------------- title block -- */
+#titleblock {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  border-collapse: collapse;
+  color: var(--chalk);
+  font-family: var(--narrow);
+  font-style: italic;
+  font-size: 12.5px;
+  background: rgba(14, 12, 10, 0.72);
+  outline: 1.5px solid var(--chalk-dim);
+  outline-offset: 3px;
+}
+#titleblock td { border: 1px solid var(--chalk-dim); padding: 3px 8px 2px; white-space: nowrap; }
+#titleblock .k { color: var(--chalk-dim); font-size: 11px; }
+#titleblock .v { min-width: 78px; }
+#titleblock .big { font-size: 15px; }
+#titleblock .small { font-size: 11.5px; color: var(--chalk-dim); }
+#titleblock #tb-link.lost { color: #e0715f; }
+
+/* -------------------------------------------------------- render mode -- */
+body.render #notebook, body.render #titleblock { display: none; }
+body.render #stage { inset: 0; background: none; }

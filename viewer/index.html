@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>benchtop: bench log</title>
+<link rel="stylesheet" href="/app/bench.css">
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<aside id="notebook" aria-label="Lab notebook: one entry per MCP tool call">
+  <div class="spiral" aria-hidden="true"></div>
+  <header>
+    <h1>Bench log</h1>
+    <p class="dateline"><span id="date"></span><span id="seedline"></span></p>
+  </header>
+  <section id="objective" hidden>
+    <h2>Objective</h2>
+    <p id="objective-text"></p>
+  </section>
+  <ol id="entries"></ol>
+  <p id="empty" class="hint">Nothing logged yet. Each MCP tool call the agent makes is written here as it happens.</p>
+</aside>
+<main id="stage">
+  <canvas id="gl"></canvas>
+  <canvas id="ink"></canvas>
+  <table id="titleblock" aria-label="Drawing title block">
+    <tr><td class="k">drawing</td><td colspan="3" class="v big">benchtop &middot; SO-ARM100 on surface plate</td></tr>
+    <tr><td class="k">sim time</td><td class="v" id="tb-time">0.00 s</td><td class="k">seed</td><td class="v" id="tb-seed">0</td></tr>
+    <tr><td class="k">task</td><td class="v" id="tb-task">none</td><td class="k">gripper</td><td class="v" id="tb-grip">-</td></tr>
+    <tr><td class="k">view</td><td class="v" id="tb-view">bench</td><td class="k">link</td><td class="v" id="tb-link">connecting</td></tr>
+    <tr><td class="k">keys</td><td colspan="3" class="v small">0 bench &middot; 1 overhead &middot; 2 front &middot; 3 wrist &middot; drag to orbit</td></tr>
+  </table>
+</main>
+<script type="module" src="/app/app.js"></script>
+</body>
+</html>
