@@ -38,7 +38,8 @@ replaying each episode's recorded tool calls in a fresh server.
   --timeout S               per-episode time limit in seconds (default 900)
   --max-budget-usd X        per-episode cap passed to claude -p (default 1)
   --out DIR                 results directory (default ./benchtop-eval/<date>-<agent>-<observe>)
-  --resume                  keep episodes already in DIR/results.jsonl and run the rest
+  --resume                  keep the episodes already in DIR/results.jsonl, run the
+                            missing ones, and score them all together
   --transcripts DIR         also save each episode's raw stream-json output there
   --claude-bin PATH         Claude Code executable (default: claude on PATH)
 
@@ -346,7 +347,9 @@ export async function main(argv) {
         const cost = line.cost_usd !== null ? `, $${line.cost_usd.toFixed(4)}` : "";
         console.log(`[${n}/${episodes.length}] ${req.task} s${req.seed}: ${line.success ? "success" : "failure"} (score ${line.score}, ${line.calls} calls, ${line.wall_s.toFixed(1)} s${cost})${line.valid ? "" : ` INVALID: ${line.invalid_reasons.join("; ")}`}${line.replay_matches ? "" : " [replay differs]"}${error ? ` [${error}]` : ""}`);
     }
-    const lines = episodes.map((e) => done.get(`${e.task}:${e.seed}`)).filter((l) => !!l);
+    // the scorecard covers every episode in results.jsonl (with --resume, earlier runs' too)
+    const order = (t) => TASKS.findIndex((d) => d.id === t);
+    const lines = [...done.values()].sort((a, b) => order(a.task) - order(b.task) || a.seed - b.seed);
     const samplePrompt = o.agent === "claude" ? episodePrompt("<task>", 0, o.observe).replace('"seed":0', '"seed":<seed>') : null;
     const md = renderScorecard(lines, {
         title: `benchtop eval: ${o.agent === "claude" ? `Claude Code, ${o.model}` : "scripted reference policies"}, observe=${o.observe}`,
