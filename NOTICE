@@ -22,4 +22,12 @@ Runtime dependencies are installed from npm and are not vendored:
 
 No fonts, textures or audio are bundled: viewer surfaces are drawn
 procedurally and text uses the system's own fonts. The media in docs/ were
-produced by this repository (scripts/record-demo.mjs).
+produced by this repository: docs/demo.gif and docs/camera-*.png by
+scripts/record-demo.mjs replaying a recorded run file, the images under
+docs/features/ by the examples, and docs/social-preview.png from a frame of
+that replay.
+
+results/ holds tool-call records (benchtop-run/1 files: call names,
+arguments and result hashes) and scores from episodes run with Claude Code
+and the claude-haiku-5-5 model on 2026-12-17. They contain no transcripts
+and no model text beyond the tool-call arguments.

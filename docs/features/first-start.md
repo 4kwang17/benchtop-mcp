@@ -237,12 +237,12 @@ A config writer is not new. What this package adds for benchtop is narrower: the
 
 ## Release steps (manual)
 
-None of these steps was run in this pass.
+None of these steps was run in this pass. Version numbers below are for 0.2.0, the version on `main` after the integration of this branch.
 
 ```sh
 npm run release:pack                       # release/benchtop-mcp-<v>.tgz, .mcpb and server.json (all gitignored)
-gh release create v0.1.0 release/benchtop-mcp-0.1.0.mcpb release/benchtop-mcp-0.1.0.tgz
-npm publish ./release/benchtop-mcp-0.1.0.tgz   # optional; keep the ./ (a bare release/... is read as a GitHub repo)
+gh release create v0.2.0 release/benchtop-mcp-0.2.0.mcpb release/benchtop-mcp-0.2.0.tgz
+npm publish ./release/benchtop-mcp-0.2.0.tgz   # optional; keep the ./ (a bare release/... is read as a GitHub repo)
 cp release/server.json server.json         # optional, for the MCP Registry: /server.json is gitignored
 mcp-publisher publish
 ```
@@ -250,5 +250,5 @@ mcp-publisher publish
 Run `release:pack` on the exact commit you tag, and upload the `.mcpb` from the same run that wrote `release/server.json`: the registry entry's `fileSha256` must match the uploaded file. Once a release exists, the tarball URL can replace `github:` in configs:
 
 ```sh
-npx -y https://github.com/4kwang17/benchtop-mcp/releases/download/v0.1.0/benchtop-mcp-0.1.0.tgz setup --install
+npx -y https://github.com/4kwang17/benchtop-mcp/releases/download/v0.2.0/benchtop-mcp-0.2.0.tgz setup --install
 ```

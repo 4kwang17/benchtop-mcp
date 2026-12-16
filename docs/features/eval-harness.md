@@ -130,7 +130,7 @@ The fix belongs in `src/sim/world.ts`, outside this package. Applying it changes
 | original `81ece71` script in a `git archive` copy, same session | success, score 1 | 16.80 s (1.55) | 11.5 s | 3.50 MB | 1.11 MB |
 | committed `docs/demo.*` (earlier session) | | | 12.7 s | 3.16 MB | 0.99 MB |
 
-The default render matches the unmodified `81ece71` script within 0.1% (GIF) and 1.1% (MP4) in the same session. Against the committed hero it is 9.4% shorter, and its GIF is 10.4% and its MP4 10.0% larger. The original script is just as far off today, so the gap comes from the session (frame timing), not from this branch. The Haiku render above was not committed: the README owner decides on hero media. Nothing under `docs/` was changed except this page and its 50 KB image.
+The default render matches the unmodified `81ece71` script within 0.1% (GIF) and 1.1% (MP4) in the same session. Against the committed hero it is 9.4% shorter, and its GIF is 10.4% and its MP4 10.0% larger. The original script is just as far off today, so the gap comes from the session (frame timing), not from this branch. The Haiku render above was not committed in this package; the integration into `main` later re-rendered it (with the recorder's own `get_state` call removed from the notebook) as the README hero. Nothing under `docs/` was changed except this page and its 50 KB image.
 
 ## Core baseline, before and after
 

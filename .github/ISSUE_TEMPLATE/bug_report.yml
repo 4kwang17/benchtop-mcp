@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in benchtop-mcp did not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The simulation is deterministic for a given Node version, seed and sequence of calls, so the calls below usually reproduce the bug exactly. A `benchtop-run/1` file from `benchtop-mcp eval` is even better: attach it.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: calls
+    attributes:
+      label: Tool calls (task, seed, arguments) or a run file
+      description: For example `start_task {"task_id":"stack","seed":3}` then the calls up to the failure, and the error text the server returned.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `benchtop-mcp --version` and `node --version`, your OS, and the MCP client (Claude Code, Claude Desktop, Cursor, ...).
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you start the server?
+      options:
+        - config printed by `benchtop-mcp setup`
+        - npx -y github:4kwang17/benchtop-mcp
+        - a clone (node dist/cli.js)
+        - other
+  - type: textarea
+    id: renderer
+    attributes:
+      label: Camera / viewer problems only
+      description: The `rendered_by` field of a `get_camera_view` result, or the `[benchtop]` lines the server printed on stderr.
+      render: text

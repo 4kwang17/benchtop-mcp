@@ -17,3 +17,4 @@ coverage/
 # local env and secrets
 .env
 .env.*
+docs/demo.mp4

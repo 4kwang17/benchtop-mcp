@@ -1,0 +1,21 @@
+name: Feature request
+description: A task, tool or measurement you would like benchtop to have
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do with it?
+      description: The agent behaviour or experiment you are after, rather than the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: For a new task, how would success be checked from the simulation state, and what would a seed randomise?
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How would we know it works?
+      description: A measurable check, e.g. "the scripted reference solves it on seeds 0-19" or "it separates two models in camera mode".
