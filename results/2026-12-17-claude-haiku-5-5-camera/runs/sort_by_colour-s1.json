@@ -1,0 +1,1074 @@
+{
+ "format": "benchtop-run/1",
+ "benchtop_version": "0.1.0",
+ "benchtop_commit": "a4a15ac",
+ "node_version": "v26.15.0",
+ "mujoco_version": "4.1.0",
+ "task": "sort_by_colour",
+ "seed": 1,
+ "observe": "camera",
+ "agent": "claude-code/2.1.349 model=claude-haiku-5-5",
+ "started_at": "2026-12-16T17:56:59.534Z",
+ "calls": [
+  {
+   "name": "start_task",
+   "args": {
+    "task_id": "sort_by_colour",
+    "seed": 1,
+    "observe": "camera"
+   },
+   "ok": true,
+   "result_sha256": "dfc176759afec7b0a76538e0f9a4dbe468fe1716b8b485421ec0d76a2c4b733a"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "680c8f9ba28c985f950e8861504c7c39b14ee14c2d8a37f55cd07860072db7a3"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.045
+   },
+   "ok": true,
+   "result_sha256": "cddfa77df49806316b0ef77f6f3955f73e3fd62cea81875ac0e8076f5a9ad3f2"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.198,
+    "y": 0.055,
+    "z": 0.07,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "3bb6a1d89609e381bad2df4530c5d5ecc0bd20eff55b60458a6816d0b805a045"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1975,
+    "y": 0.0542,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": false,
+   "result_sha256": "cc6745d50111d35efc455076e893460c4eb939d61a06fc6e8e75bb5717ef355f"
+  },
+  {
+   "name": "wait",
+   "args": {
+    "seconds": 0.01
+   },
+   "ok": true,
+   "result_sha256": "c986125fa6619658723873784bffbbecc040bae394baea740075de56883cab22"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1975,
+    "y": 0.0542,
+    "z": 0.08,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "0cac3ddd2ed473e8a1860a2f14855adbf012d60ac2f678dda5c3ffa4ad10fc9b"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": true
+   },
+   "ok": true,
+   "result_sha256": "1403c95e56f1e0cdb3ae21fcb0ebf435994fdb700278046e561209903f16e653"
+  },
+  {
+   "name": "set_joints",
+   "args": {
+    "preset": "park"
+   },
+   "ok": true,
+   "result_sha256": "748f5a129e9c8e9d9437baeb22ee2dd5cf668f1875281a2663ecb16c00c76e7e"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "5b9e07db7a997b8d8241051ae5f8ca816be55fe6360fce0fa12ebd296b3dde29"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "f5e1f44a35c82f99f4464d08774dcbca21b9b20e14448cb3455f6fe2f6e6b708"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.197,
+    "y": 0.047,
+    "z": 0.08,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "16c6a1e0e708581866dd722833e425a90974525e509066a32e87364748b85b31"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.197,
+    "y": 0.047,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "9323ff38aa0fd36ccd339df5afea8089839bed87dd1ccbce03329ec386a61cd6"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "799e22c47260386995f2f293a8e025ade25ba1eeba7936e41d1bb6d43cf555be"
+  },
+  {
+   "name": "get_state",
+   "args": {},
+   "ok": true,
+   "result_sha256": "38595caf6f66d9c97bb0d397e37c80b50770e101e5d4699ed2c1a363e4dda0e9"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1973,
+    "y": 0.0594,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "28dacc342adf425665d24074bc56209cb12fa7ba716c72e1b31295bcf208a3a8"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": -0.146,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "3e3c4c1e3be61f91e8b56e028c654d569bf8bce3c0146709fef652d0ec4023f6"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": -0.146,
+    "z": 0.035,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "db53964bb7bdfc6a97d1970dcf7f63d127af2a2ee6f72b8ef208956129601295"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "ca6271c6361d7df8ae53e818365076096715badd671b48fa46abc236bcc8f824"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1223,
+    "y": -0.1457,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "a849fab6a5f19dee9091181708edd2738b3766b9c1391793d98dc61814a29029"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.129,
+    "y": -0.039,
+    "z": 0.08,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "210fe54d6d2f12b6de883d983ae1c7ee4889bd2443b16fecf6466b273f4c889e"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "6398ada0d1ed6c9e908ef4e9567405ec41585f0d189c9546082c6ae4969cd5a3"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.129,
+    "y": -0.039,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "b65907f7a1ce78bb66a7ffaafca458eea0f83a6f61422054e53ab2a77458ef67"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "a638e5bc70c72cbfe7f01ef087f127fb818c3b746b4686c9fbcfab969bda3679"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1294,
+    "y": -0.0393,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "c8503371f19515c760b52e90ee17fb06519bea8214063022a820d085a25e0549"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1223,
+    "y": -0.1457,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "e9bab9621604798494bb245b6b8874cdd9841494559a3bc848cd8ff8eed7918d"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1223,
+    "y": -0.1457,
+    "z": 0.035,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "a7dde55e2c5ff42dd00c673818f132b3164441d7d3bb10c78496ec75009003a7"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1225,
+    "y": -0.1452,
+    "z": 0.06,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "a00e5696e61d9f876e5e92db6ec75c06f0b742ea73e82124435c7182d605623a"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "372d329336865664ca4a0277b61a4cd7815cd313b12b1a2cf77a1111b7d4bec3"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.127,
+    "y": 0.04,
+    "z": 0.08,
+    "yaw_deg": 0
+   },
+   "ok": false,
+   "result_sha256": "eae3ae7dad83fa5d36d6d16e1d2fdd15191043cff775d25359616294b6a2a46e"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.127,
+    "y": 0.04,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": false,
+   "result_sha256": "83cb56cb1bb2f1bd8a5e064818fc1ff67fb3731d7103e1f7bdf902f2c8958392"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "2fc8bb0d6bcb9634d2faf8f5b4b441590b83beab9e00ebb70c35389c181849c2"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": -0.146,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "90c52ba5ca0ada2bc5966ae6533d748aa7522d273dcd5831e74a26d17c9e50bd"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "bb8abd5d816a155c879a774821881613dddd2c08d9f57c450ef0b0616210392e"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "267fe31775fe36c31e484c0356145ab9cd90a175afeecd270c2b55016945ecf2"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.111,
+    "y": -0.061,
+    "z": 0.08,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "238fa77388de365a37812b180fe6c18006f0cead5189689a50e34f5766db6971"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "a076007b107c8ddfc2abaffbb1cd7d2ee5aaa567671e0227c89ce713b6492f4e"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.127,
+    "y": 0.04,
+    "z": 0.08,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "14ea8cc6571cea545dbda9ff6ca8df82fe2d239db1f5280df0f6f7b2bc5344fd"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.127,
+    "y": 0.04,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "982faabcb2086058eda7402f23f906c943b911b87e7177eccde35fd213f62e2d"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "1d416c4c1542bdb5d94472ba47036c941eafd15211d78443d9ed860e838e4029"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1273,
+    "y": 0.0399,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "083fe45848034d8dae71851e8dc4932c79bf246357e2e93d4eb63b4a61ff26ee"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.146,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "34ba424cc04548c5b53544881162746afb548dbcd7e66a37c75ae1742e0afab9"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.146,
+    "z": 0.06,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "69cc9dd2e55df8f4c873c031e86c5b976516ee963a1f0882f3a7de37f94bea84"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "d43b13fa8d01fcde042d5b06ed8b930878a403422db4bb221e9bd71bd6ef8b23"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.199,
+    "y": -0.054,
+    "z": 0.08,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "1cb26839c66ccac48fed9ffce03149acbb2683f34492eb22fdc23b01c60bb81a"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.199,
+    "y": -0.054,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "bd1b64aacf591dfbeee9fa8dbf45a7990420618619e4368e45926fed58dca546"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "780a87bd07521a30943e25810bd597915ef2ad71aec45f417f08780e2e99b943"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1993,
+    "y": -0.0538,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "9ed4d0a4bd719978b3de73a3dfd6c50cba4b017f47ff8776c40b49731e40e817"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.146,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "23bbc3546dbf7d782def612763bbea39cff3ac17e2511265d78c8e160881ce4e"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.146,
+    "z": 0.06,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "cdde6028454890459b776d145c27b73f24f00415fa8f1688169e6310a9b08e92"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "0c87ca35c49ef5212b172967e767862acd5592eed850c48ea32971e563a5d8a1"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.15,
+    "y": 0.1,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "6109e9dd833eb37005e8d454fcec7ff5713edc6692b835c368e038c148aa74e4"
+  },
+  {
+   "name": "set_joints",
+   "args": {
+    "preset": "park"
+   },
+   "ok": true,
+   "result_sha256": "880448ddc0f649b90420150e54871dcc711097b4b59eca5f39dd09abdefe5e2e"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "c355c5f1ed005c97bd36dd9b27032e358092575e6acbef140922cf95b7a275e4"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.111,
+    "y": -0.061,
+    "z": 0.08,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "28e0ba5cb8df408a96bb729f13b9adddcf4a40b4f2ac8aa31d7212e0b2c2a0e6"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "325157c9cb627cd9b98aab53351692b90cee43f69e396ace3c5fa309a3662d0e"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.111,
+    "y": -0.061,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": false,
+   "result_sha256": "a525d39e4098f3d8703f29e92f6844f69d44e13b593d9de372f990d25c4c134a"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "92397b90e28af2ac4ac864fd43b61003608dfafeca070b2b411f3b8a89f5aeef"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.111,
+    "y": -0.061,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "afad7c949df8e2cf12c956d57aff2495cf44dd6056118a6f00a70e586ec16011"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": -0.146,
+    "z": 0.1,
+    "yaw_deg": 0
+   },
+   "ok": false,
+   "result_sha256": "3cffab8f0c94454315336c24bcd0a35e9ed470fee37ee5986fb28cc3b4f3f90c"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "372d329336865664ca4a0277b61a4cd7815cd313b12b1a2cf77a1111b7d4bec3"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.111,
+    "y": -0.061,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": false,
+   "result_sha256": "b7e65f80cacf20bd6e61335463222521155da3216788fea9a2906cb917cc2c33"
+  },
+  {
+   "name": "get_state",
+   "args": {},
+   "ok": true,
+   "result_sha256": "ce8893915b7c3b33219a9682902f300e995718249b6a1f9710792504d2183baa"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.111,
+    "y": -0.03,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": false,
+   "result_sha256": "434e09139a3cca29ae7ce6afef0bf0e03e7682ca7d5b5277573520802adf2082"
+  },
+  {
+   "name": "set_joints",
+   "args": {
+    "preset": "park"
+   },
+   "ok": false,
+   "result_sha256": "9520b5c4bd5739cbd1ab8b6ea79e205978bd8dd9245a1c992ceeef1a4f48555d"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "734fe5ff9c5606eda5a23c2aa641f547bb5b77ece980b01d9b68a8f9d2a05a1e"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1143,
+    "y": -0.0614,
+    "z": 0.07,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "3cc2f0868ac9a062e2ff72799bb672ac5cac6eda1716fa2dcee3cd36e69e3718"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.16,
+    "y": 0,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "ddb0e9ec3e0903ef40ff97144572bc4260b5f3d2e4c425bc9ae1cc46300b85bc"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "0edffee06194ba6fd0b221c18d85151b340103687bda53cb117adb6ddd30cf91"
+  },
+  {
+   "name": "set_joints",
+   "args": {
+    "preset": "park"
+   },
+   "ok": true,
+   "result_sha256": "51a95676c7310cf9071e82713b80c04c2b86d8cc275225e6a70f6abada8567b4"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "4f6ed8caf50f68f769b6498797a4b009036c8a96ff5ae8507b6401131264fb80"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "325157c9cb627cd9b98aab53351692b90cee43f69e396ace3c5fa309a3662d0e"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.115,
+    "y": -0.061,
+    "z": 0.08,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "98d6f05826bf62d6895cf748c2413faefbd5af77fe0d4795934560d57443b1a4"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1157,
+    "y": -0.0611,
+    "z": 0.015,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "ad0a060c28f1474c2ba84b8749d2599939c04d769d15c6d3d7846ad746c005d1"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "10720188ef4a22c2c62e4a1fcd552ee5b1c67db55f4f244e0a8f5abb60680bbd"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1159,
+    "y": -0.0611,
+    "z": 0.08,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "6cb885b371273fe7552129733cd5ab49e73106e471f5ef77a68a854c71496146"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.14,
+    "y": -0.13,
+    "z": 0.07,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "701c8fdc51bf8c8aad17bb34ce0a6a3d7433ce745c237709171451eb40d0c48c"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "372d329336865664ca4a0277b61a4cd7815cd313b12b1a2cf77a1111b7d4bec3"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.16,
+    "y": 0,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "a3bd799d63149ee30ffeaa30c36cc1ee420a89ee69b47bd2b9bae3259c089b46"
+  },
+  {
+   "name": "set_joints",
+   "args": {
+    "preset": "park"
+   },
+   "ok": true,
+   "result_sha256": "8c264be4cf2f5119bdf0b9421ab95243c8c219ad69e04fbea2eb56379683f5a6"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "39d30ccf4aca28d7a8c08c70c8939c4611c73833ef162661853f59a7085bf386"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.134,
+    "y": -0.068,
+    "z": 0.08,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "db481550ce0eee24a330f5eb23fa3e8a93dbae67f3d52745c6bc130b818c2ecf"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "325157c9cb627cd9b98aab53351692b90cee43f69e396ace3c5fa309a3662d0e"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1347,
+    "y": -0.068,
+    "z": 0.015,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "fd796e2f7fc79990bd3b6638d6bdc2bf8049420ce000181a7c044be2f41b9e47"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "f353e37cea342afdc186d02991c271246bfe2c35692692c176697a4db6819789"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1349,
+    "y": -0.0681,
+    "z": 0.08,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "ce0c480f39e280598c504285227cc373dcba90a6c690b89fcb7bfc198b6e4153"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.13,
+    "y": -0.135,
+    "z": 0.07,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "b1d998b5baf4ad72dbd8889d11ee27cfa2091c476fe23703829db1d135bd2fb4"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": -0.146,
+    "z": 0.05,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "f9b01c927a6e0b368e2b66c67b23fe4d729027b16a19263c294dea5abc2daf89"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "372d329336865664ca4a0277b61a4cd7815cd313b12b1a2cf77a1111b7d4bec3"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.16,
+    "y": 0,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "58ff3780629bfc4540286d5593ab8a6c09c78a12fbeaadb82b56e909e39be66e"
+  },
+  {
+   "name": "set_joints",
+   "args": {
+    "preset": "park"
+   },
+   "ok": true,
+   "result_sha256": "8c264be4cf2f5119bdf0b9421ab95243c8c219ad69e04fbea2eb56379683f5a6"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "012a8bfcacdee6d1c09f819f635950f57ac261a988a23340416300461af2486a"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.15,
+    "y": -0.22,
+    "z": 0.05,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "6b5abdb3e9f025a3f0ec4e60114672ac5eb54b3ffdbdafbc39cb8b79dd6f418e"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1508,
+    "y": -0.2202,
+    "z": 0.015,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "78653fce6c0fb0336ec33d61a8ec96a9e1b513312db0bde0e4878d46528e41bd"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "10720188ef4a22c2c62e4a1fcd552ee5b1c67db55f4f244e0a8f5abb60680bbd"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1509,
+    "y": -0.2204,
+    "z": 0.08,
+    "yaw_deg": 90
+   },
+   "ok": false,
+   "result_sha256": "92d71109b86a0790fa44b77102721ed08861f9902e362fea66fd2ffab890364a"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.13,
+    "y": -0.135,
+    "z": 0.07,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "8dfc7d0de2f05f5e63e05878c5eaad85129d23ba0343d1fddb60b7f5023c619d"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.125,
+    "y": -0.15,
+    "z": 0.065,
+    "yaw_deg": 90
+   },
+   "ok": true,
+   "result_sha256": "075312054a18df050e09c16674a14dcd8da0eb0e5e7c5500a5c015491942e71b"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "372d329336865664ca4a0277b61a4cd7815cd313b12b1a2cf77a1111b7d4bec3"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.16,
+    "y": 0,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "f4599b072e28bbc4afdc1024878c0e9486abf1ad8e0346fe9fd3210616409b31"
+  },
+  {
+   "name": "set_joints",
+   "args": {
+    "preset": "park"
+   },
+   "ok": true,
+   "result_sha256": "8c264be4cf2f5119bdf0b9421ab95243c8c219ad69e04fbea2eb56379683f5a6"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "1ae676807e5a5a68b30d73f6c0aafda914c5055aaf7f30b90ba9674f5962b69a"
+  },
+  {
+   "name": "check_task",
+   "args": {},
+   "ok": true,
+   "result_sha256": "561845b6b770a5b0460d588a9f14ba205b23c10f5eb6c190b8c7ea44d24389f5"
+  }
+ ],
+ "final": {
+  "check": {
+   "criteria": [
+    {
+     "detail": "in bin_red",
+     "name": "red_1_sorted",
+     "pass": true
+    },
+    {
+     "detail": "in bin_blue",
+     "name": "blue_1_sorted",
+     "pass": true
+    },
+    {
+     "detail": "in bin_blue",
+     "name": "blue_2_sorted",
+     "pass": true
+    },
+    {
+     "detail": "in bin_red",
+     "name": "red_2_sorted",
+     "pass": true
+    },
+    {
+     "detail": "gripper is not holding a task object",
+     "name": "released",
+     "pass": true
+    },
+    {
+     "detail": "first start_task(sort_by_colour, seed 1) in this server",
+     "name": "clean_episode",
+     "pass": true
+    }
+   ],
+   "metrics": {
+    "collisions": 6,
+    "contaminated": false,
+    "drops": 1,
+    "observe": "camera",
+    "sim_time_s": 88.134,
+    "tool_calls": 102
+   },
+   "score": 1,
+   "seed": 1,
+   "success": true,
+   "task": "sort_by_colour"
+  }
+ }
+}

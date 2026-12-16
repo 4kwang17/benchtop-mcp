@@ -1,0 +1,209 @@
+{
+ "format": "benchtop-run/1",
+ "benchtop_version": "0.1.0",
+ "benchtop_commit": "a4a15ac",
+ "node_version": "v26.15.0",
+ "mujoco_version": "4.1.0",
+ "task": "wall_transfer",
+ "seed": 2,
+ "observe": "camera",
+ "agent": "claude-code/2.1.349 model=claude-haiku-5-5",
+ "started_at": "2026-12-16T18:05:53.416Z",
+ "calls": [
+  {
+   "name": "start_task",
+   "args": {
+    "task_id": "wall_transfer",
+    "seed": 2,
+    "observe": "camera"
+   },
+   "ok": true,
+   "result_sha256": "4b55ba1051725f02f2d659766e1fe6799671ba72e3b68e41cb302592dd60f6b1"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "680c8f9ba28c985f950e8861504c7c39b14ee14c2d8a37f55cd07860072db7a3"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.045
+   },
+   "ok": true,
+   "result_sha256": "cddfa77df49806316b0ef77f6f3955f73e3fd62cea81875ac0e8076f5a9ad3f2"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.17,
+    "y": -0.12,
+    "z": 0.07,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "d63adac500f3974f7139af20058717cc3c3014db22d2309ff2e23693c5d09464"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.17,
+    "y": -0.12,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "fd1bf3e010e1f2575c7907fccb41ca92878e668c122ac2ee6595dc6804a5fc11"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "wrist"
+   },
+   "ok": true,
+   "result_sha256": "95ac7d71667d102a469b8351ff1136d8bb0f80f863a0217c043bdd16e1fa4d8f"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "efc45182a19aeb1a657039a6a4cbd10727250b01f159537271cd24e4e8eaba4d"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.17,
+    "y": -0.12,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "16951aab3910df10e5991a6efed836ecbf3ebeae12dcc49f35203dc45aa38ad8"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.176,
+    "y": 0.102,
+    "z": 0.09,
+    "yaw_deg": 0,
+    "path": "linear"
+   },
+   "ok": false,
+   "result_sha256": "df7d13491a91a367ea32982dbd77f0f29b498b75e4de674bc92a5794d6402799"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.176,
+    "y": 0.102,
+    "z": 0.09,
+    "yaw_deg": 0,
+    "path": "auto"
+   },
+   "ok": true,
+   "result_sha256": "d6f9b8688c49eaf4c26b23187d049bf95f135b03f72069d62e1e533b78349b85"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.176,
+    "y": 0.102,
+    "z": 0.015,
+    "yaw_deg": 0,
+    "path": "linear"
+   },
+   "ok": false,
+   "result_sha256": "df7d13491a91a367ea32982dbd77f0f29b498b75e4de674bc92a5794d6402799"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.176,
+    "y": 0.102,
+    "z": 0.015,
+    "yaw_deg": 0,
+    "path": "auto"
+   },
+   "ok": true,
+   "result_sha256": "ffdbf8aa58aaf19d8278181da65c21318252c43c08f7618cf46199102b10276c"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.045
+   },
+   "ok": true,
+   "result_sha256": "712e300873c5305e0b48f4814cbf382afc0b5c5cf97076c14f71cd4da5c4d6c6"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.176,
+    "y": 0.102,
+    "z": 0.09,
+    "yaw_deg": 0,
+    "path": "auto"
+   },
+   "ok": true,
+   "result_sha256": "8a3cb93d2e520a9f3d8e1ca2ce092dbc18269978dff19f1f5b8602c3a04792b9"
+  },
+  {
+   "name": "check_task",
+   "args": {},
+   "ok": true,
+   "result_sha256": "2df7e7831fcbcbb25f39c41c8de62eb89875f71516ed6e324f5ba12f820cf9a8"
+  }
+ ],
+ "final": {
+  "check": {
+   "criteria": [
+    {
+     "detail": "block centre 0.002 m from zone centre",
+     "name": "in_zone",
+     "pass": true
+    },
+    {
+     "detail": "0 collision(s) recorded",
+     "name": "no_collisions",
+     "pass": true
+    },
+    {
+     "detail": "block centre z=0.015",
+     "name": "on_plate",
+     "pass": true
+    },
+    {
+     "detail": "gripper is not holding a task object",
+     "name": "released",
+     "pass": true
+    },
+    {
+     "detail": "first start_task(wall_transfer, seed 2) in this server",
+     "name": "clean_episode",
+     "pass": true
+    }
+   ],
+   "metrics": {
+    "collisions": 0,
+    "contaminated": false,
+    "drops": 0,
+    "observe": "camera",
+    "sim_time_s": 7.714,
+    "tool_calls": 14
+   },
+   "score": 1,
+   "seed": 2,
+   "success": true,
+   "task": "wall_transfer"
+  }
+ }
+}

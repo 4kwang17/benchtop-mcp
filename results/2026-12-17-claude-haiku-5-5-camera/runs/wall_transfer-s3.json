@@ -1,0 +1,186 @@
+{
+ "format": "benchtop-run/1",
+ "benchtop_version": "0.1.0",
+ "benchtop_commit": "a4a15ac",
+ "node_version": "v26.15.0",
+ "mujoco_version": "4.1.0",
+ "task": "wall_transfer",
+ "seed": 3,
+ "observe": "camera",
+ "agent": "claude-code/2.1.349 model=claude-haiku-5-5",
+ "started_at": "2026-12-16T18:06:20.861Z",
+ "calls": [
+  {
+   "name": "start_task",
+   "args": {
+    "task_id": "wall_transfer",
+    "seed": 3,
+    "observe": "camera"
+   },
+   "ok": true,
+   "result_sha256": "f7e17454d10d3d4c952e3656772e39756370d384e9a0ae45f47f55853e8e3da3"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "680c8f9ba28c985f950e8861504c7c39b14ee14c2d8a37f55cd07860072db7a3"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.045
+   },
+   "ok": true,
+   "result_sha256": "cddfa77df49806316b0ef77f6f3955f73e3fd62cea81875ac0e8076f5a9ad3f2"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.149,
+    "y": -0.096,
+    "z": 0.07,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "43229a5a6d5caad8039f7d9adf04918b6e67ef6fa29d89f61cfdfb2d214e8487"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.149,
+    "y": -0.096,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "15c121a2d04e5899cf90651a85f767de36e5c6e4803b4b09ffdc95fc0035b3b5"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "wrist",
+    "annotate": false,
+    "width": 320,
+    "height": 240
+   },
+   "ok": true,
+   "result_sha256": "b9fb246f0b5426dc1a9324cb0839393aa172ac02bdcb05b27794809619d83e75"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "b83aab0a0e76b4ecba92db576dea7a9780cfd8d343200f0bd8a94f734ae91e62"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.149,
+    "y": -0.096,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "7857ec4708361bae7882de88a63c799a70d666ec7e279993a99eec92c0f420d5"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.155,
+    "y": 0.089,
+    "z": 0.09,
+    "yaw_deg": 0,
+    "path": "linear"
+   },
+   "ok": true,
+   "result_sha256": "7076fad7bf6c9faceba72f987efc3b9eba3fecd5ec4dda7c14cba3ba4f03107a"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.155,
+    "y": 0.089,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "0fed19dc92dbee6278368bfb7d42f1f12cb1f3ea59d09e96fa2d5aaaa710d680"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.045
+   },
+   "ok": true,
+   "result_sha256": "aefe0269d80827252865d9e1adc86a776ef5f3b31dd440ba382b3ce6d9257641"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.155,
+    "y": 0.089,
+    "z": 0.09,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "842a55890caaf4991fafb540b9d3a3ccf41cf0e0e1fa7c9d9a7f554d7eb03886"
+  },
+  {
+   "name": "check_task",
+   "args": {},
+   "ok": true,
+   "result_sha256": "e24404793fdfb4a2050a05684c378f8f46c2393423deb793b653a5c9d823b869"
+  }
+ ],
+ "final": {
+  "check": {
+   "criteria": [
+    {
+     "detail": "block centre 0.002 m from zone centre",
+     "name": "in_zone",
+     "pass": true
+    },
+    {
+     "detail": "0 collision(s) recorded",
+     "name": "no_collisions",
+     "pass": true
+    },
+    {
+     "detail": "block centre z=0.015",
+     "name": "on_plate",
+     "pass": true
+    },
+    {
+     "detail": "gripper is not holding a task object",
+     "name": "released",
+     "pass": true
+    },
+    {
+     "detail": "first start_task(wall_transfer, seed 3) in this server",
+     "name": "clean_episode",
+     "pass": true
+    }
+   ],
+   "metrics": {
+    "collisions": 0,
+    "contaminated": false,
+    "drops": 0,
+    "observe": "camera",
+    "sim_time_s": 7.28,
+    "tool_calls": 12
+   },
+   "score": 1,
+   "seed": 3,
+   "success": true,
+   "task": "wall_transfer"
+  }
+ }
+}
