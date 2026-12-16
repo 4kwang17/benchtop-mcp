@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+*.tgz
+# renders, recordings and caches
+renders/
+out/
+benchtop-demo-*/
+*.webm
+.cache/
+coverage/
+.DS_Store
+# local env and secrets
+.env
+.env.*

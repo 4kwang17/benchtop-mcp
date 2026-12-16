@@ -1,0 +1,25 @@
+benchtop-mcp
+Copyright (c) 2026 Kwanghee Choi. Code released under the MIT License (see LICENSE).
+
+This repository redistributes one third-party asset:
+
+  assets/so_arm100/   SO-ARM100 robot description (MJCF + STL meshes) from
+                      MuJoCo Menagerie, directory trs_so_arm100, commit
+                      c78175e250ba36b0c131b8886bdce64eb77bb22a.
+                      https://github.com/google-deepmind/mujoco_menagerie
+                      Licensed under the Apache License 2.0
+                      (assets/so_arm100/LICENSE). Derived by the Menagerie
+                      authors from The Robot Studio's SO-ARM100 URDF
+                      (https://github.com/TheRobotStudio/SO-ARM100).
+                      The files are unmodified; benchtop edits the model in
+                      memory at load time, as listed in
+                      assets/so_arm100/NOTICE.md.
+
+Runtime dependencies are installed from npm and are not vendored:
+  @mujoco/mujoco (Apache-2.0, Google DeepMind), three (MIT),
+  @modelcontextprotocol/sdk (MIT), ws (MIT), zod (MIT),
+  playwright-core (Apache-2.0, Microsoft).
+
+No fonts, textures or audio are bundled: viewer surfaces are drawn
+procedurally and text uses the system's own fonts. The media in docs/ were
+produced by this repository (scripts/record-demo.mjs).

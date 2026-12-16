@@ -1,0 +1,58 @@
+{
+  "name": "benchtop-mcp",
+  "version": "0.1.0",
+  "description": "Zero-install robot arm sandbox for AI agents: MuJoCo (WASM) physics in an MCP server, live Three.js viewer in your browser.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Kwanghee Choi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/4kwang17/benchtop-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "robotics",
+    "mujoco",
+    "simulation",
+    "embodied-ai",
+    "three.js",
+    "benchmark"
+  ],
+  "bin": {
+    "benchtop-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "viewer",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "dev": "node src/cli.ts --open",
+    "test": "npm run build && node --test test/",
+    "demo:stack": "node examples/solve-stack.mjs",
+    "demo:record": "node scripts/record-demo.mjs",
+    "gen:ik": "node scripts/gen-ik-seeds.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@mujoco/mujoco": "^4.1.0",
+    "playwright-core": "^1.66.0",
+    "three": "^0.187.0",
+    "ws": "^8.23.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2"
+  }
+}
