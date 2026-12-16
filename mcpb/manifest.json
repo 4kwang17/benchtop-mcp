@@ -1,0 +1,116 @@
+{
+  "manifest_version": "0.4",
+  "name": "benchtop-mcp",
+  "display_name": "benchtop",
+  "version": "0.1.0",
+  "description": "A robot-arm sandbox for AI agents: MuJoCo physics in an MCP server, with a live 3D viewer in your browser.",
+  "long_description": "benchtop runs MuJoCo (the official WebAssembly build) inside the MCP server. The model in your client picks, places, stacks and sorts blocks with an SO-ARM100 desk arm through tools, and can score itself on four seeded tasks with check_task. Camera images come from the open viewer tab or a headless Chrome/Chromium. No LLM or network service runs inside the server.",
+  "author": {
+    "name": "Kwanghee Choi",
+    "url": "https://github.com/4kwang17"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/4kwang17/benchtop-mcp"
+  },
+  "homepage": "https://github.com/4kwang17/benchtop-mcp",
+  "documentation": "https://github.com/4kwang17/benchtop-mcp#readme",
+  "support": "https://github.com/4kwang17/benchtop-mcp/issues",
+  "license": "MIT",
+  "keywords": [
+    "robotics",
+    "mujoco",
+    "simulation",
+    "embodied-ai",
+    "robot-arm",
+    "three.js"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/cli.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/dist/cli.js"
+      ],
+      "env": {
+        "BENCHTOP_OPEN": "${user_config.open_viewer}"
+      }
+    }
+  },
+  "user_config": {
+    "open_viewer": {
+      "type": "boolean",
+      "title": "Open the live viewer",
+      "description": "Open the 3D viewer in your browser at the first benchtop tool call.",
+      "default": true,
+      "required": false
+    }
+  },
+  "tools": [
+    {
+      "name": "open_viewer",
+      "description": "Open the live 3D viewer (a local page served on 127.0.0.1) in the user's browser, preferring Chrome."
+    },
+    {
+      "name": "reset_scene",
+      "description": "Clear every object and fixture, return the arm to its home pose (gripper pointing down above x~0.19, z~0.08) and set time to 0."
+    },
+    {
+      "name": "spawn_object",
+      "description": "Place a rigid object on the plate (or drop it from a height)."
+    },
+    {
+      "name": "remove_object",
+      "description": "Delete an object from the scene by id (see get_state for ids)."
+    },
+    {
+      "name": "get_state",
+      "description": "Read the full simulation state without advancing time: arm joint angles and limits (deg), grasp-point pose (tcp x/y/z, yaw_deg, pointing_down), gripper opening and the held object, every object's pose/size/colour with what it rests on and which zone or bin contains it, fixtures (zones, bins, walls), active contact pairs with forces, and the current task."
+    },
+    {
+      "name": "move_arm_to",
+      "description": "Move the grasp point (centre between the jaws, 12 mm above the fingertips) to (x, y, z) with the gripper pointing straight down, using inverse kinematics; blocks until the motion finishes."
+    },
+    {
+      "name": "set_joints",
+      "description": "Drive arm joints directly to absolute angles in degrees (joint interpolation, blocks until done)."
+    },
+    {
+      "name": "gripper",
+      "description": "Open the jaws to a width, or close them."
+    },
+    {
+      "name": "wait",
+      "description": "Advance simulation time with the arm holding its pose (e.g. to let a released object settle)."
+    },
+    {
+      "name": "get_camera_view",
+      "description": "Render a PNG from a simulated camera and return it as an image."
+    },
+    {
+      "name": "list_tasks",
+      "description": "List the benchmark tasks."
+    },
+    {
+      "name": "start_task",
+      "description": "Reset the scene and lay out a task (deterministic per seed)."
+    },
+    {
+      "name": "check_task",
+      "description": "Score the running task without changing anything: success, score in [0, 1], each criterion with a measured detail (e.g. offset in mm), and metrics (sim time, tool calls, collisions, drops since start_task)."
+    }
+  ],
+  "tools_generated": false,
+  "prompts_generated": true,
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.19.0"
+    }
+  }
+}

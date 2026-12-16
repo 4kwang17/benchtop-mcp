@@ -60,6 +60,31 @@ export class ViewerHub {
   private world: World | null = null;
   /** resolve(true) when a WebGL-capable page with the role says hello; resolve(false) when one says it has no WebGL */
   private waiters: { role: Client["role"] | "any"; resolve: (ok: boolean) => void }[] = [];
+  private toolCallSeen = false;
+  private firstCallHooks: ((tool: string) => void)[] = [];
+
+  /**
+   * Run `fn` once, with the tool's name, when the first MCP tool call reaches
+   * this hub (noteToolCall, or the first log entry). Registering after that
+   * call has happened does nothing. Used by `--open` to open the viewer only in
+   * sessions that actually use benchtop.
+   */
+  onFirstToolCall(fn: (tool: string) => void): void {
+    if (!this.toolCallSeen) this.firstCallHooks.push(fn);
+  }
+
+  /** Tell the hub a tools/call request arrived (before it runs). Only the first call matters. */
+  noteToolCall(tool: string): void {
+    if (this.toolCallSeen) return;
+    this.toolCallSeen = true;
+    for (const fn of this.firstCallHooks.splice(0)) {
+      try {
+        fn(tool);
+      } catch (e) {
+        process.stderr.write(`[benchtop] first-call hook failed: ${(e as Error)?.message ?? e}\n`);
+      }
+    }
+  }
 
   attach(world: World): void {
     this.world = world;
@@ -225,6 +250,7 @@ export class ViewerHub {
   }
 
   log(entry: LogEntry): void {
+    this.noteToolCall(entry.tool);
     this.logs.push(entry);
     if (this.logs.length > 500) this.logs.shift();
     this.broadcast({ type: "log", entry });

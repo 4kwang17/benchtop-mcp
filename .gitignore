@@ -1,6 +1,11 @@
 node_modules/
 .venv/
 *.tgz
+*.mcpb
+# release artifacts (npm run release:pack), incl. release/server.json; a root copy is
+# made only at release time (its fileSha256 changes with every dist/ change)
+release/
+/server.json
 # renders, recordings and caches
 renders/
 out/
