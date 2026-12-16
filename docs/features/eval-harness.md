@@ -17,7 +17,7 @@ node dist/cli.js eval --agent scripted --seeds 0-7        # reference policies, 
 node dist/cli.js replay results/<dir>/runs/stack-s0.json --verify
 ```
 
-`benchtop-mcp eval` and `benchtop-mcp replay` are the same commands through the installed bin (the first-start dispatcher; `--help` checked for both).
+`benchtop-mcp eval` and `benchtop-mcp replay` run the same code: the bin is `dist/cli.js`, whose first-start dispatcher loads `dist/commands/<name>.js` (`--help` checked for both).
 
 For every episode:
 
@@ -78,7 +78,7 @@ Wall time: the scripted row took 69.2 s for 32 episodes and 24.0 s for 12 more, 
 - State 20/20 against camera 16/20: Fisher's exact test, two-sided p = 0.106. With 20 episodes per row the difference is not significant at the 5% level.
 - One model was measured. "Discriminates between models" needs at least a second model on the same seeds, and that is not measured here.
 
-So camera mode makes the agent perceive, and the smallest current Claude model succeeds 80% of the time in this sample. Calling benchtop a benchmark that separates agents is **not supported yet**. What is supported: camera mode is harder than state mode for claude-haiku-5-5, and sort_by_colour carries the signal.
+So camera mode makes the agent perceive, and claude-haiku-5-5 still succeeds 80% of the time in this sample. Calling benchtop a benchmark that separates agents is **not supported yet**. What is supported: camera mode is harder than state mode for claude-haiku-5-5, and sort_by_colour carries the signal.
 
 ### Isolation preflight, every Haiku episode (40/40)
 
@@ -130,7 +130,7 @@ The fix belongs in `src/sim/world.ts`, outside this package. Applying it changes
 | original `81ece71` script in a `git archive` copy, same session | success, score 1 | 16.80 s (1.55) | 11.5 s | 3.50 MB | 1.11 MB |
 | committed `docs/demo.*` (earlier session) | | | 12.7 s | 3.16 MB | 0.99 MB |
 
-The default render matches the unmodified `81ece71` script within 0.1% (GIF) and 1.1% (MP4) in the same session. Against the committed hero it is 9.4% shorter, and its GIF is 10.4% and its MP4 10.0% larger. The original script is just as far off today, so the gap comes from the session (frame timing), not from this branch. The Haiku render above was left outside the repo for the README owner; nothing under `docs/` except this page and its 50 KB image was changed.
+The default render matches the unmodified `81ece71` script within 0.1% (GIF) and 1.1% (MP4) in the same session. Against the committed hero it is 9.4% shorter, and its GIF is 10.4% and its MP4 10.0% larger. The original script is just as far off today, so the gap comes from the session (frame timing), not from this branch. The Haiku render above was not committed: the README owner decides on hero media. Nothing under `docs/` was changed except this page and its 50 KB image.
 
 ## Core baseline, before and after
 
@@ -146,7 +146,7 @@ The default render matches the unmodified `81ece71` script within 0.1% (GIF) and
 
 ## What is new, and what is not
 
-**Claim (falsifiable).** One command gives a per-task success table with Wilson 95% intervals for Claude Code on a laptop: no GPU, no API key, the existing subscription login. Every score is re-derived by replaying the recorded calls in a fresh server, on the Node version that recorded them. Runs that edit the scene, change the task, seed or observe mode, or call `start_task` twice are void. Measured above: 84/84 replays exact, 40/40 Haiku episodes isolated, the exploit fixture voided.
+**Claim (falsifiable).** One command gives a per-task success table with Wilson 95% intervals for Claude Code with no API key, on the existing subscription login. Measured on a shared 20-core Linux desktop, not a laptop. State mode needs no browser or GPU. The camera renders here came from headless Chrome on its EGL (GPU) backend; the SwiftShader CPU fallback was not measured in this package. Every score is re-derived by replaying the recorded calls in a fresh server, on the Node version that recorded them. Runs that edit the scene, change the task, seed or observe mode, or call `start_task` twice are void. Measured above: 84/84 replays exact, 40/40 Haiku episodes isolated, the exploit fixture voided.
 
 **Not new:**
 
