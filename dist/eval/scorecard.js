@@ -30,7 +30,9 @@ export function renderScorecard(lines, meta) {
     const out = [];
     out.push(`# ${meta.title}`, "");
     const dates = [...new Set(lines.map((l) => l.date))].sort();
-    out.push(`${lines.length} episodes: ${tasks.length} task(s) x seeds ${seedsLabel(lines.map((l) => l.seed))}, observe=${first?.observe ?? "?"}, run ${dates.join(", ")}.`, "Every score is the check_task of a replay of the episode's recorded tool calls in a fresh server. The agent's own check_task results are not used. An invalid episode counts as a failure.", "");
+    const perTask = tasks.map((t) => seedsLabel(lines.filter((l) => l.task === t).map((l) => l.seed)));
+    const seedText = perTask.every((s) => s === perTask[0]) ? `${tasks.length} task(s) x seeds ${perTask[0]}` : tasks.map((t, i) => `${t} seeds ${perTask[i]}`).join("; ");
+    out.push(`${lines.length} episodes (${seedText}), observe=${first?.observe ?? "?"}, run ${dates.join(", ")}.`, "Every score is the check_task of a replay of the episode's recorded tool calls in a fresh server. The agent's own check_task results are not used. An invalid episode counts as a failure.", "");
     out.push("| task | success | rate | Wilson 95% CI | mean score | median calls | median wall s | camera views per episode | collisions (sum) | invalid | replay = recording | CLI list-price cost |", "|---|---|---|---|---|---|---|---|---|---|---|---|");
     for (const t of tasks)
         out.push(row(t, lines.filter((l) => l.task === t)));

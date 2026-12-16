@@ -53,6 +53,10 @@ export async function main(argv: string[]): Promise<number> {
     console.log(`replayed ${run.calls.length} calls of ${run.task ?? "?"} seed ${run.seed ?? "?"} (${run.agent}) in ${rep.wall_s.toFixed(2)} s on node ${rep.node_version}`);
     if (rep.check) console.log(`check_task: success=${rep.check.success} score=${rep.check.score} tool_calls=${rep.check.metrics?.tool_calls} collisions=${rep.check.metrics?.collisions}`);
     else console.log(`check_task: ${rep.check_error}`);
+    const major = (v: string | null | undefined) => (v ?? "").split(".")[0];
+    if (run.node_version && major(run.node_version) !== major(rep.node_version)) {
+      console.log(`note: recorded on node ${run.node_version}, replayed on ${rep.node_version}; results can differ in the last digits across Node majors (see docs/features/eval-harness.md)`);
+    }
     if (verify) {
       if (!div) console.log(`verify: all ${run.calls.length} calls match the recording`);
       else {

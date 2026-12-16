@@ -85,8 +85,10 @@ export function renderScorecard(lines: ResultLine[], meta: ScorecardMeta): strin
   const out: string[] = [];
   out.push(`# ${meta.title}`, "");
   const dates = [...new Set(lines.map((l) => l.date))].sort();
+  const perTask = tasks.map((t) => seedsLabel(lines.filter((l) => l.task === t).map((l) => l.seed)));
+  const seedText = perTask.every((s) => s === perTask[0]) ? `${tasks.length} task(s) x seeds ${perTask[0]}` : tasks.map((t, i) => `${t} seeds ${perTask[i]}`).join("; ");
   out.push(
-    `${lines.length} episodes: ${tasks.length} task(s) x seeds ${seedsLabel(lines.map((l) => l.seed))}, observe=${first?.observe ?? "?"}, run ${dates.join(", ")}.`,
+    `${lines.length} episodes (${seedText}), observe=${first?.observe ?? "?"}, run ${dates.join(", ")}.`,
     "Every score is the check_task of a replay of the episode's recorded tool calls in a fresh server. The agent's own check_task results are not used. An invalid episode counts as a failure.",
     "",
   );
