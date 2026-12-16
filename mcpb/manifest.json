@@ -22,7 +22,7 @@
     "mujoco",
     "simulation",
     "embodied-ai",
-    "benchmark",
+    "robot-arm",
     "three.js"
   ],
   "server": {

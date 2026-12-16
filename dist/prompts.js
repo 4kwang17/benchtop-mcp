@@ -28,7 +28,7 @@ const TOUR = [
 export function registerPrompts(server) {
     server.registerPrompt("try_task", {
         title: "Try a benchtop task",
-        description: `Ask the model to solve one benchmark task (${ids().join(", ")}) for a seed and report the check_task score.`,
+        description: `Ask the model to solve one task (${ids().join(", ")}) for a seed and report the check_task score.`,
         argsSchema: {
             task_id: completable(z.string().describe(`task id: ${ids().join(" | ")}`), (v) => ids().filter((id) => id.startsWith(v ?? ""))),
             seed: z.string().optional().describe("layout seed, a whole number (default 0)"),

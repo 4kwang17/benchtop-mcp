@@ -1,7 +1,7 @@
 {
   "name": "benchtop-mcp",
   "version": "0.1.0",
-  "description": "Zero-install robot arm sandbox for AI agents: MuJoCo (WASM) physics in an MCP server, live Three.js viewer in your browser.",
+  "description": "Robot-arm sandbox for AI agents: MuJoCo (WASM) physics in a Node.js MCP server, no Python or ROS, with a live Three.js viewer in your browser.",
   "mcpName": "io.github.4kwang17/benchtop-mcp",
   "type": "module",
   "license": "MIT",
@@ -18,7 +18,7 @@
     "simulation",
     "embodied-ai",
     "three.js",
-    "benchmark"
+    "robot-arm"
   ],
   "bin": {
     "benchtop-mcp": "dist/cli.js"

@@ -1,6 +1,6 @@
-// MCP prompts: ready-made first requests a client can offer its user (Claude
-// Code lists them as slash commands). They only produce text; the client's
-// model does the work through the tools.
+// MCP prompts: ready-made first requests a client can offer its user (how a
+// client displays them, e.g. as slash commands, was not checked). They only
+// produce text; the client's model does the work through the tools.
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { completable } from "@modelcontextprotocol/sdk/server/completable.js";
 import { ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
@@ -38,7 +38,7 @@ export function registerPrompts(server: McpServer): void {
     "try_task",
     {
       title: "Try a benchtop task",
-      description: `Ask the model to solve one benchmark task (${ids().join(", ")}) for a seed and report the check_task score.`,
+      description: `Ask the model to solve one task (${ids().join(", ")}) for a seed and report the check_task score.`,
       argsSchema: {
         task_id: completable(z.string().describe(`task id: ${ids().join(" | ")}`), (v) => ids().filter((id) => id.startsWith(v ?? ""))),
         seed: z.string().optional().describe("layout seed, a whole number (default 0)"),
