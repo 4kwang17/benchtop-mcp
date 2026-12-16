@@ -1,0 +1,455 @@
+{
+ "format": "benchtop-run/1",
+ "benchtop_version": "0.1.0",
+ "benchtop_commit": "a4a15ac",
+ "node_version": "v26.15.0",
+ "mujoco_version": "4.1.0",
+ "task": "sort_by_colour",
+ "seed": 3,
+ "observe": "state",
+ "agent": "scripted/policies.ts",
+ "started_at": "2026-12-16T17:16:25.441Z",
+ "calls": [
+  {
+   "name": "start_task",
+   "args": {
+    "task_id": "sort_by_colour",
+    "seed": 3
+   },
+   "ok": true,
+   "result_sha256": "83da41d11f6bddce003ab1f8cb8f04719a2cdcf2187bf3c05cf249816cf46a4e"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.046
+   },
+   "ok": true,
+   "result_sha256": "b9301c108b6e4aa68c936ca4700d13a1980f71e34d7633410e0bb37701b4cb31"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.038,
+    "z": 0.075,
+    "yaw_deg": 20
+   },
+   "ok": true,
+   "result_sha256": "9c6977132ba1744754e4583d48e2efab716efbdc1ba4d4014226f54300c18d6d"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.038,
+    "z": 0.016,
+    "yaw_deg": 20,
+    "speed": 0.06
+   },
+   "ok": true,
+   "result_sha256": "babb2177dbb20f9de1a6faf5ed8780dc7c716afe210c569861f84e60fc7db65f"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "be2999a39801e0c0584d5868540af444c4a10c261aee000f4fb149ab25acf979"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.038,
+    "z": 0.075,
+    "yaw_deg": 20
+   },
+   "ok": true,
+   "result_sha256": "033c02fd8c411536b7522d7bf87ad72464f07933a916037b18556e5d21180ea9"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": -0.146,
+    "z": 0.075,
+    "yaw_deg": 20
+   },
+   "ok": true,
+   "result_sha256": "865ad26353ac2a5e9a4e130b06fc6370a6555d245fa6fa283d7f828ac3c280cb"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": -0.146,
+    "z": 0.05,
+    "yaw_deg": 20,
+    "speed": 0.05
+   },
+   "ok": true,
+   "result_sha256": "c2a59940386a1a075dd5819f0634646e5b5359088aa30f3a873e575722456964"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.046
+   },
+   "ok": true,
+   "result_sha256": "699294b901c84e86c64a10990420c84b6c74a471c29f8e3d49d9f240786f9611"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": -0.146,
+    "z": 0.075,
+    "yaw_deg": 20
+   },
+   "ok": true,
+   "result_sha256": "264468d9d6fa143347afb0f9390ad08a144bdded11b62b15063076d2b4656c62"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.046
+   },
+   "ok": true,
+   "result_sha256": "d96a018f6e72b2558788bd3bd9e545c3bd827c0a4fad1e5769771748ff0e4d7f"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.125,
+    "y": -0.038,
+    "z": 0.075,
+    "yaw_deg": -23
+   },
+   "ok": true,
+   "result_sha256": "d713546e29fbf39c299e803f3ccb9579434d55c88afe5ab4f92e8ee1ed96691c"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.125,
+    "y": -0.038,
+    "z": 0.016,
+    "yaw_deg": -23,
+    "speed": 0.06
+   },
+   "ok": true,
+   "result_sha256": "e90568b6b882543c7583335d35cab5640d8277078e6a09f14ae979b385addb3a"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "41682a16414e90e5e13b84d4c4a0ed56c4ad1da241311925550b76e7fcf49c4d"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.125,
+    "y": -0.038,
+    "z": 0.075,
+    "yaw_deg": -23
+   },
+   "ok": true,
+   "result_sha256": "5ff044af3d2db81eee861a9b72d660cdccfdcacdb53a939a558c6acd8a23693d"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.146,
+    "z": 0.075,
+    "yaw_deg": -23
+   },
+   "ok": true,
+   "result_sha256": "b0eec7a6d0508d0fc3a75927fe32e8e8a488a72f4fa5768191204decbf200522"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.146,
+    "z": 0.05,
+    "yaw_deg": -23,
+    "speed": 0.05
+   },
+   "ok": true,
+   "result_sha256": "ee871053f7e936af3aadaba1f9b6f2206091888ff0559bf6f78df2e40050bb43"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.046
+   },
+   "ok": true,
+   "result_sha256": "b6a0a4460f52d4031bce973324e2e9a668cf32c36c49b132429a9c31fd6ef10e"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.146,
+    "z": 0.075,
+    "yaw_deg": -23
+   },
+   "ok": true,
+   "result_sha256": "618a530d561e83e1782553736ead1bd00d9737c743f127333d631ef3e31b2f83"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.046
+   },
+   "ok": true,
+   "result_sha256": "d96a018f6e72b2558788bd3bd9e545c3bd827c0a4fad1e5769771748ff0e4d7f"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.193,
+    "y": -0.049,
+    "z": 0.075,
+    "yaw_deg": -16
+   },
+   "ok": true,
+   "result_sha256": "4f9317a6b6879c42d83df7b3de8c8f11b5fd9eb97414fe57990213419c39495c"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.193,
+    "y": -0.049,
+    "z": 0.016,
+    "yaw_deg": -16,
+    "speed": 0.06
+   },
+   "ok": true,
+   "result_sha256": "eef23375e7d8f649148b7dd87c7f221a218a17dbd83e021e50f2063d3d4579a6"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "9a156ffde610b9940812c6b94266797b94db5c0c35ecb56fbd886cf1c21cfdc7"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.193,
+    "y": -0.049,
+    "z": 0.075,
+    "yaw_deg": -16
+   },
+   "ok": true,
+   "result_sha256": "d5f34245fdb823348c57cf8015ad11745dfe8416007de473d59d0b6d507ad86d"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": -0.146,
+    "z": 0.075,
+    "yaw_deg": -16
+   },
+   "ok": true,
+   "result_sha256": "34a721471a3f16fb7825732dae938d02370e204ff9c0fa4bd0f21b5c36cf6ac9"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": -0.146,
+    "z": 0.05,
+    "yaw_deg": -16,
+    "speed": 0.05
+   },
+   "ok": true,
+   "result_sha256": "d1d082ab2ae8d0a86f4893ebbca0d4e6b3b4383454743537fe01126f86f1f4a1"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.046
+   },
+   "ok": true,
+   "result_sha256": "62c0cc1c028c1129ae55d90815b9056f70ebe296f9f7423665ecee94a2390d4f"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": -0.146,
+    "z": 0.075,
+    "yaw_deg": -16
+   },
+   "ok": true,
+   "result_sha256": "e4a8dbf50377b01fe952f2312205e67d79cf983a96919fab59662d8c4d6c6af6"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.046
+   },
+   "ok": true,
+   "result_sha256": "d96a018f6e72b2558788bd3bd9e545c3bd827c0a4fad1e5769771748ff0e4d7f"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.195,
+    "y": 0.05,
+    "z": 0.075,
+    "yaw_deg": -8
+   },
+   "ok": true,
+   "result_sha256": "0f7cc8bba206c7157f2d677cf3aa711b184be769eb3c4d3e8b8c661a1d4bf97b"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.195,
+    "y": 0.05,
+    "z": 0.016,
+    "yaw_deg": -8,
+    "speed": 0.06
+   },
+   "ok": true,
+   "result_sha256": "97c4ac056869d78f260ea7b0796d15a8c50c002a66e141b17368ffc5dd4a556c"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "c513408ecf918d85f587f5d4306f57c137afaa3c645abb99dcd37a24f66fafd7"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.195,
+    "y": 0.05,
+    "z": 0.075,
+    "yaw_deg": -8
+   },
+   "ok": true,
+   "result_sha256": "69f7d59ca9592856e61fb28781bd0e70e35199d0d1e85e611aa084c4ffc15ef2"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.146,
+    "z": 0.075,
+    "yaw_deg": -8
+   },
+   "ok": true,
+   "result_sha256": "637b93fc81021a3065cd5be359ab0fb206bcb4e0a8048399020836a25db84456"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.146,
+    "z": 0.05,
+    "yaw_deg": -8,
+    "speed": 0.05
+   },
+   "ok": true,
+   "result_sha256": "27afa95760f67430a8b385db4c8ec028484f3bf7d94f1f5d2f897e7faa51d89e"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.046
+   },
+   "ok": true,
+   "result_sha256": "65dfc06a2368f20c7973129b8f339df326e776c92640f06128700570b25480ff"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.122,
+    "y": 0.146,
+    "z": 0.075,
+    "yaw_deg": -8
+   },
+   "ok": true,
+   "result_sha256": "785b3f31f53bbce4c5069fef890464a9ce5a660f255ff5faec220bc3b9d38dc3"
+  },
+  {
+   "name": "wait",
+   "args": {
+    "seconds": 0.5
+   },
+   "ok": true,
+   "result_sha256": "5c101fea257eaa62ea042ec3874d44cc2220e0d1c6ce0f538a627be52967b040"
+  },
+  {
+   "name": "check_task",
+   "args": {},
+   "ok": true,
+   "result_sha256": "07d02836d27b6532112965e0187902a9dc4e361d8333441d31c372f04b4eb472"
+  }
+ ],
+ "final": {
+  "check": {
+   "criteria": [
+    {
+     "detail": "in bin_red",
+     "name": "red_1_sorted",
+     "pass": true
+    },
+    {
+     "detail": "in bin_blue",
+     "name": "blue_1_sorted",
+     "pass": true
+    },
+    {
+     "detail": "in bin_blue",
+     "name": "blue_2_sorted",
+     "pass": true
+    },
+    {
+     "detail": "in bin_red",
+     "name": "red_2_sorted",
+     "pass": true
+    },
+    {
+     "detail": "gripper is not holding a task object",
+     "name": "released",
+     "pass": true
+    }
+   ],
+   "metrics": {
+    "collisions": 0,
+    "drops": 0,
+    "observe": "state",
+    "sim_time_s": 29.992,
+    "tool_calls": 38
+   },
+   "score": 1,
+   "seed": 3,
+   "success": true,
+   "task": "sort_by_colour"
+  }
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "format": "benchtop-run/1",
+ "benchtop_version": "0.1.0",
+ "benchtop_commit": "a4a15ac",
+ "node_version": "v26.15.0",
+ "mujoco_version": "4.1.0",
+ "task": "wall_transfer",
+ "seed": 2,
+ "observe": "state",
+ "agent": "scripted/policies.ts",
+ "started_at": "2026-12-16T17:16:42.857Z",
+ "calls": [
+  {
+   "name": "start_task",
+   "args": {
+    "task_id": "wall_transfer",
+    "seed": 2
+   },
+   "ok": true,
+   "result_sha256": "0a39962a76008ec48cc26ac13e8ee110aea314f124cf6c12577b815cfefad219"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.046
+   },
+   "ok": true,
+   "result_sha256": "b9301c108b6e4aa68c936ca4700d13a1980f71e34d7633410e0bb37701b4cb31"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.173,
+    "y": -0.123,
+    "z": 0.075,
+    "yaw_deg": -5
+   },
+   "ok": true,
+   "result_sha256": "a46f8cf7e6ee5625d21e823a6ea026b7dca7dc0a1bd6c68bbf6642b269f2503f"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.173,
+    "y": -0.123,
+    "z": 0.016,
+    "yaw_deg": -5,
+    "speed": 0.06
+   },
+   "ok": true,
+   "result_sha256": "ed17a493b632d97c394e660438c22164519c8dd15128e00eef989a7764d6a5fe"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "7e4783055f6582d680766580d089a5d7a4c9d329d50713a073069bcdf6b007b3"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.173,
+    "y": -0.123,
+    "z": 0.075,
+    "yaw_deg": -5
+   },
+   "ok": true,
+   "result_sha256": "41e57dbb94d546f52cd8ff480b93ff9802a3d51755fea0b51a68b1c8e85a2428"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.176,
+    "y": 0.102,
+    "z": 0.075,
+    "yaw_deg": -5
+   },
+   "ok": true,
+   "result_sha256": "756849e1340208ab70c02d31298ba59900b437871b90193f000c5f939f8d1fcd"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.176,
+    "y": 0.102,
+    "z": 0.018,
+    "yaw_deg": -5,
+    "speed": 0.05
+   },
+   "ok": true,
+   "result_sha256": "29ce8638d7b28f572e46eeed5f4354b6684ce7ac475997f8e4e1d9385967d74a"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.046
+   },
+   "ok": true,
+   "result_sha256": "31ffa8665b90e942edc04d14fbc80ac750fe0044f7754084481722f35b6df005"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.176,
+    "y": 0.102,
+    "z": 0.075,
+    "yaw_deg": -5
+   },
+   "ok": true,
+   "result_sha256": "c0390f2f3627a56b67dfb091a66f7bbed0982a3b17778d39e19968e1388a9d19"
+  },
+  {
+   "name": "wait",
+   "args": {
+    "seconds": 0.5
+   },
+   "ok": true,
+   "result_sha256": "e717a653ee1fc23d432338d9cb942756c8b744f3169d3c0c427d95386044bff9"
+  },
+  {
+   "name": "check_task",
+   "args": {},
+   "ok": true,
+   "result_sha256": "cd0afe4cbddd0075daf8dd60b669687921e5e1370f899b3384229b9f6f404359"
+  }
+ ],
+ "final": {
+  "check": {
+   "criteria": [
+    {
+     "detail": "block centre 0.001 m from zone centre",
+     "name": "in_zone",
+     "pass": true
+    },
+    {
+     "detail": "0 collision(s) recorded",
+     "name": "no_collisions",
+     "pass": true
+    },
+    {
+     "detail": "block centre z=0.015",
+     "name": "on_plate",
+     "pass": true
+    },
+    {
+     "detail": "gripper is not holding a task object",
+     "name": "released",
+     "pass": true
+    }
+   ],
+   "metrics": {
+    "collisions": 0,
+    "drops": 0,
+    "observe": "state",
+    "sim_time_s": 8.888,
+    "tool_calls": 11
+   },
+   "score": 1,
+   "seed": 2,
+   "success": true,
+   "task": "wall_transfer"
+  }
+ }
+}

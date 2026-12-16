@@ -1,0 +1,189 @@
+{
+ "format": "benchtop-run/1",
+ "benchtop_version": "0.1.0",
+ "benchtop_commit": "a4a15ac",
+ "node_version": "v26.15.0",
+ "mujoco_version": "4.1.0",
+ "task": "pick_place",
+ "seed": 2,
+ "observe": "camera",
+ "agent": "claude-code/2.1.349 model=claude-haiku-5-5",
+ "started_at": "2026-12-16T17:46:45.162Z",
+ "calls": [
+  {
+   "name": "start_task",
+   "args": {
+    "task_id": "pick_place",
+    "seed": 2,
+    "observe": "camera"
+   },
+   "ok": true,
+   "result_sha256": "70a2b8a552108ba7dfdbbd61e699ceb43863fef346a6480f48483721723f66e7"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead",
+    "annotate": true
+   },
+   "ok": true,
+   "result_sha256": "680c8f9ba28c985f950e8861504c7c39b14ee14c2d8a37f55cd07860072db7a3"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.045
+   },
+   "ok": true,
+   "result_sha256": "cddfa77df49806316b0ef77f6f3955f73e3fd62cea81875ac0e8076f5a9ad3f2"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.22,
+    "y": -0.14,
+    "z": 0.07,
+    "yaw_deg": 0
+   },
+   "ok": false,
+   "result_sha256": "eb51062c048b235c60998be1d7000f3dfb231b647ceb275eb789c6f302de5565"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.096,
+    "y": -0.138,
+    "z": 0.07,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "0c335d0ab0c7e30f91e7b2541dbb32c8c5a0e32efabb2b6eec99e98935cf759b"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "wrist",
+    "annotate": false
+   },
+   "ok": true,
+   "result_sha256": "128ba7272c981f348b79fc50d820e2aa1607baafc8004648639f90918face2cc"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.096,
+    "y": -0.138,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "f75acf98e0d491a90080238f8df15e21f16b59074fcf18284f48aa1e25db66fc"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "d4aee21a017b836a4dd93ca1f83cb852b7671969fb9ee7f8247c0544e10f5e58"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.096,
+    "y": -0.138,
+    "z": 0.07,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "adbfe59206972d4313cc332b335a259e20e4de2b2abbe00b4df96ac84ef96ced"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.157,
+    "y": 0.125,
+    "z": 0.07,
+    "yaw_deg": 38.5
+   },
+   "ok": true,
+   "result_sha256": "57a31534ba6fe15f4b8a38c9f76eea7266527b39bf22184b7b3f2002ce814709"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1572,
+    "y": 0.1248,
+    "z": 0.015,
+    "yaw_deg": 38.5
+   },
+   "ok": true,
+   "result_sha256": "4a37a5075c141fb25fdf1d79c1127b57d64d4359d7b0972d042aafcd9b629688"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.06
+   },
+   "ok": true,
+   "result_sha256": "c4d8b585824a2481fff2bc8b0bb86aebb053c6aa01ff6c74414eb0fe369878d2"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.1572,
+    "y": 0.1249,
+    "z": 0.07,
+    "yaw_deg": 38.5
+   },
+   "ok": true,
+   "result_sha256": "a6cd95f60aa481e5abd23381e133ca160df494ff6a5e194323ef0ff8af14aeb3"
+  },
+  {
+   "name": "check_task",
+   "args": {},
+   "ok": true,
+   "result_sha256": "18dcc850a85deb23de6504a13fa304716415d64165aa7a5caa510374181a7b28"
+  }
+ ],
+ "final": {
+  "check": {
+   "criteria": [
+    {
+     "detail": "block centre is 0.001 m from the zone centre",
+     "name": "in_zone",
+     "pass": true
+    },
+    {
+     "detail": "block centre z=0.015",
+     "name": "on_plate",
+     "pass": true
+    },
+    {
+     "detail": "gripper is not holding a task object",
+     "name": "released",
+     "pass": true
+    },
+    {
+     "detail": "first start_task(pick_place, seed 2) in this server",
+     "name": "clean_episode",
+     "pass": true
+    }
+   ],
+   "metrics": {
+    "collisions": 0,
+    "contaminated": false,
+    "drops": 0,
+    "observe": "camera",
+    "sim_time_s": 8.068,
+    "tool_calls": 13
+   },
+   "score": 1,
+   "seed": 2,
+   "success": true,
+   "task": "pick_place"
+  }
+ }
+}

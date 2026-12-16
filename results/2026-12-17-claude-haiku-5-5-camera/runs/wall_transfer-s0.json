@@ -1,0 +1,189 @@
+{
+ "format": "benchtop-run/1",
+ "benchtop_version": "0.1.0",
+ "benchtop_commit": "a4a15ac",
+ "node_version": "v26.15.0",
+ "mujoco_version": "4.1.0",
+ "task": "wall_transfer",
+ "seed": 0,
+ "observe": "camera",
+ "agent": "claude-code/2.1.349 model=claude-haiku-5-5",
+ "started_at": "2026-12-16T18:04:55.308Z",
+ "calls": [
+  {
+   "name": "start_task",
+   "args": {
+    "task_id": "wall_transfer",
+    "seed": 0,
+    "observe": "camera"
+   },
+   "ok": true,
+   "result_sha256": "425ed6dc4474766f61e6ff006a7031cf9c392ac028c173676e7348c80047eadb"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "overhead"
+   },
+   "ok": true,
+   "result_sha256": "680c8f9ba28c985f950e8861504c7c39b14ee14c2d8a37f55cd07860072db7a3"
+  },
+  {
+   "name": "get_state",
+   "args": {},
+   "ok": true,
+   "result_sha256": "29aba81df1c3d56363b3bf3bd9d787e8e9a8e6f7b2ff301a8a0b473b943b5baf"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.045
+   },
+   "ok": true,
+   "result_sha256": "cddfa77df49806316b0ef77f6f3955f73e3fd62cea81875ac0e8076f5a9ad3f2"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.191,
+    "y": 0.092,
+    "z": 0.07,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "fc6734330c566e5a3967d74dd4f7b802ba126a0e13160fd7f972450006fe2b9c"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.191,
+    "y": 0.092,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "c4f68f5fa32e3500100f54a1af45f5558af5dda847dda6a7c01a51bed3d7aee5"
+  },
+  {
+   "name": "get_camera_view",
+   "args": {
+    "camera": "wrist"
+   },
+   "ok": true,
+   "result_sha256": "ff17caccb985dd6e4eaafb157adcd28ea5faa3b4941caefa07bac3c74567dfe9"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "close"
+   },
+   "ok": true,
+   "result_sha256": "b83aab0a0e76b4ecba92db576dea7a9780cfd8d343200f0bd8a94f734ae91e62"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.191,
+    "y": 0.092,
+    "z": 0.085,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "401717fac9213de64351e0c871517a1383b15c67daf98049553f85c27d58be9a"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.171,
+    "y": -0.099,
+    "z": 0.085,
+    "yaw_deg": 0,
+    "path": "linear"
+   },
+   "ok": true,
+   "result_sha256": "68600ea87bc889c01923dd600c410491076192b39fb06ed306c49f83716ce520"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.171,
+    "y": -0.099,
+    "z": 0.015,
+    "yaw_deg": 0
+   },
+   "ok": true,
+   "result_sha256": "d44a8e0fee3a14373847e08ebcd04e3bde7e33c3a416fdd3bec01ab13ae50c5b"
+  },
+  {
+   "name": "gripper",
+   "args": {
+    "action": "open",
+    "width": 0.045
+   },
+   "ok": true,
+   "result_sha256": "aefe0269d80827252865d9e1adc86a776ef5f3b31dd440ba382b3ce6d9257641"
+  },
+  {
+   "name": "move_arm_to",
+   "args": {
+    "x": 0.171,
+    "y": -0.099,
+    "z": 0.09,
+    "yaw_deg": 0,
+    "path": "linear"
+   },
+   "ok": true,
+   "result_sha256": "ad6c3d8905d14c79a4945c20444ae0060bfc2567f075379bddc3e149c06373de"
+  },
+  {
+   "name": "check_task",
+   "args": {},
+   "ok": true,
+   "result_sha256": "be9cf0084128f8750211740433fb2ca268c91836e6af01efc1be26c039ff5633"
+  }
+ ],
+ "final": {
+  "check": {
+   "criteria": [
+    {
+     "detail": "block centre 0.002 m from zone centre",
+     "name": "in_zone",
+     "pass": true
+    },
+    {
+     "detail": "0 collision(s) recorded",
+     "name": "no_collisions",
+     "pass": true
+    },
+    {
+     "detail": "block centre z=0.015",
+     "name": "on_plate",
+     "pass": true
+    },
+    {
+     "detail": "gripper is not holding a task object",
+     "name": "released",
+     "pass": true
+    },
+    {
+     "detail": "first start_task(wall_transfer, seed 0) in this server",
+     "name": "clean_episode",
+     "pass": true
+    }
+   ],
+   "metrics": {
+    "collisions": 0,
+    "contaminated": false,
+    "drops": 0,
+    "observe": "camera",
+    "sim_time_s": 7.342,
+    "tool_calls": 13
+   },
+   "score": 1,
+   "seed": 0,
+   "success": true,
+   "task": "wall_transfer"
+  }
+ }
+}
