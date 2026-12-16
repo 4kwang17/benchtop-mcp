@@ -17,7 +17,7 @@ ${FRAME}
 The grasp point ("tcp") is the centre between the jaws, ${TCP_TO_TIP * 1000} mm above the fingertips; the gripper always points straight down in move_arm_to.
 Reach (top-down): roughly 0.06-0.27 m from the base axis near the plate, shrinking to 0.13-0.20 m at z=0.09; base rotation +/-110 deg. Above z~0.10 the gripper cannot point down.
 Typical pick: gripper open (width ~0.045) -> move_arm_to above the block (z 0.07) with yaw_deg = block yaw -> move_arm_to down to the block centre z (min 0.014) -> gripper close -> move_arm_to up -> move over the target -> lower -> gripper open.
-Time only advances during tool calls, so a seed plus the same calls always gives the same result. Errors (unreachable, collision, below_bench...) explain how to recover.
+Time only advances during tool calls, so a seed plus the same calls gives the same result on the same Node.js version (other versions can differ). Errors (unreachable, collision, below_bench...) explain how to recover.
 Use get_state for exact poses and get_camera_view (overhead | front | wrist) to look. Tasks: list_tasks, start_task, check_task.`;
 /** Joint angles (deg) for set_joints preset "park": folded up and back, clear of the overhead view of the plate. */
 const PARK_DEG = { Rotation: 0, Pitch: -170, Elbow: 30, Wrist_Pitch: 0, Wrist_Roll: -90 };
@@ -114,7 +114,7 @@ export function createBenchtop(opts) {
         w.reset(a.seed ?? 0);
         return { result: { ok: true, seed: w.seed, state: w.state() }, summary: `scene cleared, seed ${w.seed}` };
     });
-    tool("spawn_object", `Place a rigid object on the plate (or drop it from a height). Returns its id and pose after a 0.3 s settle. Blocks the gripper can hold are 15-60 mm across the jaw axis; the jaws open to about 0.09 m. ${FRAME} Reachable floor area: 0.06-0.27 m from the origin, within +/-110 deg of +X. Errors: off_bench, collision (overlaps another object or the robot base), bad_size. ${TASK_EDIT_NOTE}`, {
+    tool("spawn_object", `Place a rigid object on the plate (or drop it from a height). Returns its id and pose after a 0.3 s settle. Blocks the gripper can hold are 15-60 mm across the jaw axis; the jaws open to about 0.095 m. ${FRAME} Reachable floor area: 0.06-0.27 m from the origin, within +/-110 deg of +X. Errors: off_bench, collision (overlaps another object or the robot base), bad_size. ${TASK_EDIT_NOTE}`, {
         shape: z.enum(["box", "cylinder", "sphere"]).describe("box, upright cylinder, or sphere"),
         color: z.string().describe("red, orange, yellow, green, blue, purple, white, black, brass, or a hex code like #3366cc"),
         size: z.array(num(0.01, 0.08)).min(1).max(3).optional().describe("metres. box: [x, y, z] (one value = cube; default 0.03 cube); cylinder: [diameter, height] (default [0.03, 0.04]); sphere: [diameter] (default 0.035)"),

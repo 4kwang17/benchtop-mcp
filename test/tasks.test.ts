@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { createBenchtop } from "../src/server.ts";
+import { solveStack } from "../examples/solve-stack.mjs";
 
 const out = mkdtempSync(join(tmpdir(), "benchtop-tasks-"));
 const apps: { shutdown(): Promise<void> }[] = [];
@@ -29,7 +30,7 @@ async function boot() {
     const text = (r.content as { type: string; text?: string }[]).find((c) => c.type === "text")!.text!;
     return { ok: !r.isError, text, body: JSON.parse(text) };
   };
-  return { call, world, app };
+  return { call, world, app, client };
 }
 
 test("pick_place respawn in zone is not success", async () => {
@@ -42,6 +43,7 @@ test("pick_place respawn in zone is not success", async () => {
   const sp = await call("spawn_object", respawn);
   const c = await call("check_task");
   assert.equal(c.body.success, false, c.text);
+  assert.equal(c.body.score, 0.175); // distance partial credit, rounded to 3 decimals
   assert.equal(rm.body.error, "task_active");
   assert.equal(sp.body.error, "task_active");
   // bypass the tool guard: a new block under the old id is not the task's block
@@ -64,6 +66,41 @@ test("sort with every block removed is not success", async () => {
   assert.equal(c.body.success, false, c.text);
   assert.equal(c.body.score, 0);
   assert.deepEqual(refused, ids.map(() => "task_active"));
+});
+
+test("wall_transfer partial score is rounded", async () => {
+  // claude-haiku-5-5's wall_transfer seed 2 calls (eval harness, Node 26.15): the block ends in zone_B
+  // after one wall collision, which scored 0.75 * 0.8 = 0.6000000000000001 before rounding
+  const { call } = await boot();
+  await call("start_task", { task_id: "wall_transfer", seed: 2 });
+  const steps: [string, Record<string, unknown>][] = [
+    ["gripper", { action: "open", width: 0.05 }],
+    ["move_arm_to", { x: 0.173, y: -0.123, z: 0.07, yaw_deg: -5 }],
+    ["move_arm_to", { x: 0.173, y: -0.123, z: 0.015, yaw_deg: -5 }],
+    ["gripper", { action: "close" }],
+    ["move_arm_to", { x: 0.173, y: -0.123, z: 0.09, yaw_deg: -5 }],
+    ["move_arm_to", { x: 0.176, y: 0.102, z: 0.09, yaw_deg: 0, path: "joint" }],
+    ["move_arm_to", { x: 0.213, y: -0.022, z: 0.075, yaw_deg: -5, path: "linear" }],
+    ["move_arm_to", { x: 0.176, y: 0.102, z: 0.075, yaw_deg: 0, path: "linear" }],
+    ["move_arm_to", { x: 0.176, y: 0.102, z: 0.015, yaw_deg: 0, path: "linear" }],
+    ["gripper", { action: "open", width: 0.05 }],
+    ["wait", { seconds: 1 }],
+    ["move_arm_to", { x: 0.176, y: 0.102, z: 0.075, yaw_deg: 0, path: "linear" }],
+  ];
+  for (const [name, args] of steps) await call(name, args);
+  const c = await call("check_task");
+  assert.equal(c.body.success, false, c.text);
+  assert.equal(c.body.score, 0.6, c.text);
+});
+
+test("solve-stack retreat out of reach on stack seeds 13 and 18", async () => {
+  // examples/solve-stack.mjs lifted to z 0.09 above the base after release; for a base
+  // ~0.21 m out that is beyond the top-down reach at that height (0.13-0.20 m)
+  const { client } = await boot();
+  for (const seed of [13, 18]) {
+    const { score } = await solveStack(client, { seed, log: () => {} });
+    assert.equal(score.success, true, `seed ${seed}: ${JSON.stringify(score)}`);
+  }
 });
 
 /** Every (x, y) number pair in a tool output, skipping the arm's own tcp (proprioception). */

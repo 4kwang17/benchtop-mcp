@@ -112,7 +112,7 @@ export const TASKS: TaskDef[] = [
         notHeld(world, [id]),
       ];
       const success = crit.every((c) => c.pass);
-      return { success, score: success ? 1 : Math.max(0, 0.5 * (1 - d / 0.25)), criteria: crit };
+      return { success, score: success ? 1 : r3(Math.max(0, 0.5 * (1 - d / 0.25))), criteria: crit };
     },
   },
   {
@@ -217,7 +217,7 @@ export const TASKS: TaskDef[] = [
         notHeld(world, [id]),
       ];
       const success = crit.every((c) => c.pass);
-      return { success, score: success ? 1 : inside ? Math.max(0, 1 - 0.25 * touches) * 0.8 : 0, criteria: crit };
+      return { success, score: success ? 1 : inside ? r3(Math.max(0, 1 - 0.25 * touches) * 0.8) : 0, criteria: crit };
     },
   },
 ];
