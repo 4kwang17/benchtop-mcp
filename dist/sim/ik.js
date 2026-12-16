@@ -3,6 +3,7 @@ import { ARM_JOINTS, loadIkSeeds, loadRobotFiles } from "./robot.js";
 const ROT_WEIGHT = 0.1; // 1 rad of orientation error ~ 10 cm of position error
 const POS_TOL = 0.0006;
 const ROT_TOL = 0.012;
+const UP_MIN = Math.cos(0.035); // gripper axis within 2 deg of vertical
 export class IkSolver {
     data;
     jacp;
@@ -65,7 +66,8 @@ export class IkSolver {
             er[1] += 0.5 * (c[2] * t[0] - c[0] * t[2]);
             er[2] += 0.5 * (c[0] * t[1] - c[1] * t[0]);
         }
-        return { e: [target[0] - pos[0], target[1] - pos[1], target[2] - pos[2], er[0], er[1], er[2]], pos };
+        // `up` = world-z component of site +y (1 when the tips point straight down)
+        return { e: [target[0] - pos[0], target[1] - pos[1], target[2] - pos[2], er[0], er[1], er[2]], pos, up: mat[7] };
     }
     solve(target, yaw, seed, maxIter = 200) {
         const q = seed.slice(0, 5).map((v, i) => Math.min(this.hi[i], Math.max(this.lo[i], v)));
@@ -109,7 +111,9 @@ export class IkSolver {
         const e = last.e;
         const posErr = Math.hypot(e[0], e[1], e[2]);
         const rotErr = Math.hypot(e[3], e[4], e[5]);
-        return { q, posErr, rotErr, ok: posErr < POS_TOL && rotErr < ROT_TOL, reached: last.pos };
+        // The cross-product error also vanishes for any half-turn away from the
+        // target (e.g. a tilted gripper), so check that the tips really point down.
+        return { q, posErr, rotErr, ok: posErr < POS_TOL && rotErr < ROT_TOL && last.up > UP_MIN, reached: last.pos };
     }
     /**
      * Seed table for the planar sub-problem: the arm's pitch joints share one

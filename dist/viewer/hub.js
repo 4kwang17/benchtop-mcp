@@ -243,6 +243,10 @@ export class ViewerHub {
     hasRenderer() {
         return this.renderTarget() !== null;
     }
+    /** Which kind of page render() would use: a visible viewer tab or the hidden headless page. */
+    rendererRole() {
+        return this.renderTarget()?.role ?? null;
+    }
     render(req, timeoutMs = 20000) {
         const target = this.renderTarget();
         if (!target)

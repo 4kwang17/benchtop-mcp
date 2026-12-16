@@ -161,7 +161,7 @@ node src/cli.ts --open   # run from source (Node >= 23.6 strips types natively)
 - **Camera images need a browser.** You need either the viewer tab or a Chromium-based browser for the headless page. The first headless render takes a few seconds to start the browser.
 - **One world per server process.** Tool calls are queued and run one at a time.
 - **Small objects only.** Objects are limited to 10-80 mm, and grasps can fail on objects wider than the jaw opening (about 95 mm) or on spheres.
-- **Platform coverage.** Tested on Linux with Node 26, Google Chrome 159 and Playwright's Chromium headless shell. The browser discovery paths for macOS and Windows are written but untested.
+- **Platform coverage.** Tested on Linux with Node 26 and Node 20.19, Google Chrome 159 and Playwright's Chromium headless shell. The browser discovery paths for macOS and Windows are written but untested.
 - **No real-robot claims.** The joint limits are Menagerie's approximations, and no sim-to-real work has been done.
 
 ## License and credits

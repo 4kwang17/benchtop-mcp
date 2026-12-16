@@ -159,9 +159,7 @@ export function createBenchtop(opts) {
         annotate: z.boolean().optional().describe("overlay ids and scale (default true)"),
     }, async (w, a) => {
         const width = a.width ?? 640, height = a.height ?? 480;
-        let via = "viewer tab";
         if (!hub.hasRenderer()) {
-            via = "headless";
             try {
                 await headless.ensure(hub.url, (ms) => hub.waitForClient("any", ms));
             }
@@ -169,13 +167,14 @@ export function createBenchtop(opts) {
                 throw new SimError("no_renderer", e.message || NO_BROWSER_HELP);
             }
         }
+        const via = hub.rendererRole() === "viewer" ? "viewer tab" : `headless (${headless.info})`;
         const cam = { name: a.camera, ...w.cameraPose(a.camera) };
         const png = await hub.render({ camera: cam, width, height, annotate: a.annotate ?? true });
         mkdirSync(outDir, { recursive: true });
         const file = join(outDir, `view-${String(++viewCount).padStart(4, "0")}-${a.camera}.png`);
         writeFileSync(file, png);
         return {
-            result: { camera: a.camera, width, height, rendered_by: via === "headless" ? `headless (${headless.info})` : via, saved_to: file, time_s: +w.data.time.toFixed(3) },
+            result: { camera: a.camera, width, height, rendered_by: via, saved_to: file, time_s: +w.data.time.toFixed(3) },
             summary: `${a.camera} view ${width}x${height}`,
             extra: [{ type: "image", data: png.toString("base64"), mimeType: "image/png" }],
         };

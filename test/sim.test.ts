@@ -23,7 +23,11 @@ test("unreachable targets are refused with a reason and the closest reachable po
   w.reset(0);
   const e = await rejects(w.moveArmTo(0.45, 0, 0.05, 0), "unreachable");
   assert.match(e.message, /too far/);
-  assert.equal((e.details.closest_reachable as number[]).length, 3);
+  const [x, y, z] = e.details.closest_reachable as number[];
+  await w.moveArmTo(x, y, z, 0); // the suggested point must itself be reachable
+  // from this low, far pose the IK once accepted a tilted gripper for a high target
+  const high = await rejects(w.moveArmTo(0.18, 0, 0.2, 0), "unreachable");
+  assert.match(high.message, /too high/);
 });
 
 test("the same seed and the same calls reproduce the same world", async () => {

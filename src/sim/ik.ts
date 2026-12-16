@@ -23,6 +23,7 @@ export interface IkResult {
 const ROT_WEIGHT = 0.1; // 1 rad of orientation error ~ 10 cm of position error
 const POS_TOL = 0.0006;
 const ROT_TOL = 0.012;
+const UP_MIN = Math.cos(0.035); // gripper axis within 2 deg of vertical
 
 export class IkSolver {
   private data: MjData;
@@ -77,7 +78,7 @@ export class IkSolver {
     return { pos: [p[3 * s] + o * m[0], p[3 * s + 1] + o * m[3], p[3 * s + 2] + o * m[6]], mat: m };
   }
 
-  private error(target: Vec3, yaw: number, q: number[]): { e: number[]; pos: Vec3 } {
+  private error(target: Vec3, yaw: number, q: number[]): { e: number[]; pos: Vec3; up: number } {
     const { pos, mat } = this.fk(q);
     // desired columns: x* jaw-closing direction, y* up (tips point down), z* = x* × y*
     const xs = [-Math.sin(yaw), Math.cos(yaw), 0];
@@ -90,7 +91,8 @@ export class IkSolver {
       er[1] += 0.5 * (c[2] * t[0] - c[0] * t[2]);
       er[2] += 0.5 * (c[0] * t[1] - c[1] * t[0]);
     }
-    return { e: [target[0] - pos[0], target[1] - pos[1], target[2] - pos[2], er[0], er[1], er[2]], pos };
+    // `up` = world-z component of site +y (1 when the tips point straight down)
+    return { e: [target[0] - pos[0], target[1] - pos[1], target[2] - pos[2], er[0], er[1], er[2]], pos, up: mat[7] };
   }
 
   solve(target: Vec3, yaw: number, seed: number[], maxIter = 200): IkResult {
@@ -133,7 +135,9 @@ export class IkSolver {
     const e = last.e;
     const posErr = Math.hypot(e[0], e[1], e[2]);
     const rotErr = Math.hypot(e[3], e[4], e[5]);
-    return { q, posErr, rotErr, ok: posErr < POS_TOL && rotErr < ROT_TOL, reached: last.pos };
+    // The cross-product error also vanishes for any half-turn away from the
+    // target (e.g. a tilted gripper), so check that the tips really point down.
+    return { q, posErr, rotErr, ok: posErr < POS_TOL && rotErr < ROT_TOL && last.up > UP_MIN, reached: last.pos };
   }
 
   /**

@@ -699,7 +699,40 @@ export class World {
     };
   }
 
-  private diagnoseUnreachable(target: Vec3, best: { reached: Vec3 }): SimError {
+  /**
+   * A nearby point the arm can reach with the gripper pointing down: the target
+   * clamped into the reach table (height, radius, base rotation), confirmed by
+   * IK, stepping toward the middle of the reach band if the edge fails.
+   */
+  private closestReachable(target: Vec3, yaw: number, q0: number[]): Vec3 | null {
+    const ws = this.workspace;
+    const s = ws.samples;
+    if (!s.length) return null;
+    const z = Math.min(s[s.length - 1].z, Math.max(ws.zmin, s[0].z, target[2]));
+    // conservative radial band at z: intersect the table rows just below and above it
+    const below = [...s].reverse().find((e) => e.z <= z + 1e-9) ?? s[0];
+    const above = s.find((e) => e.z >= z - 1e-9) ?? s[s.length - 1];
+    const rmin = Math.max(below.rmin, above.rmin) + 0.003;
+    const rmax = Math.min(below.rmax, above.rmax) - 0.003;
+    const raw = Math.atan2(target[1], target[0]);
+    const mid = (rmin + rmax) / 2;
+    // near the base-rotation limit the jaw offset can need a few more degrees, so step inward
+    for (const margin of [1, 6, 15]) {
+      const lim = (ws.yawRange - margin) * RAD;
+      if (margin > 1 && Math.abs(raw) <= lim) break;
+      const ang = Math.min(lim, Math.max(-lim, raw));
+      // radial position of the target projected onto the clamped direction
+      const r0 = Math.min(rmax, Math.max(rmin, Math.hypot(target[0], target[1]) * Math.max(0, Math.cos(raw - ang))));
+      for (const f of [0, 0.5, 1]) {
+        const rc = r0 + f * (mid - r0);
+        const p: Vec3 = [r3(rc * Math.cos(ang)), r3(rc * Math.sin(ang)), r3(z)];
+        if (this.ik.solveBest(p, yaw, q0).ok) return p;
+      }
+    }
+    return null;
+  }
+
+  private diagnoseUnreachable(target: Vec3, yaw: number, q0: number[]): SimError {
     const r = Math.hypot(target[0], target[1]);
     const ang = Math.atan2(target[1], target[0]) * DEG;
     const ws = this.workspace;
@@ -711,7 +744,7 @@ export class World {
     else if (r > near.rmax) reason = `too far: ${r3(r)} m from the base axis; top-down reach at z~${near.z} is ${near.rmin}-${near.rmax} m`;
     else if (r < near.rmin) reason = `too close: ${r3(r)} m from the base axis; top-down reach at z~${near.z} is ${near.rmin}-${near.rmax} m`;
     return new SimError("unreachable", `target (${r3(target[0])}, ${r3(target[1])}, ${r3(target[2])}) is unreachable with the gripper pointing down: ${reason}`, {
-      closest_reachable: best.reached.map(r3),
+      closest_reachable: this.closestReachable(target, yaw, q0),
       reach_by_height: ws.samples.filter((_, i) => i % 2 === 0).map((e) => ({ z: e.z, r_min: e.rmin, r_max: e.rmax })),
       base_yaw_range_deg: ws.yawRange,
     });
@@ -727,7 +760,7 @@ export class World {
     const q0 = this.armAngles();
     this.ik.offset = this.graspOffset();
     const best = this.ik.solveBest(target, yaw, q0);
-    if (!best.ok) throw this.diagnoseUnreachable(target, best);
+    if (!best.ok) throw this.diagnoseUnreachable(target, yaw, q0);
     this.lastTarget = { pos: target, yaw };
 
     const cur = this.tcpPose();

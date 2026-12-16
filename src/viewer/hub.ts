@@ -260,6 +260,11 @@ export class ViewerHub {
     return this.renderTarget() !== null;
   }
 
+  /** Which kind of page render() would use: a visible viewer tab or the hidden headless page. */
+  rendererRole(): Client["role"] | null {
+    return this.renderTarget()?.role ?? null;
+  }
+
   render(req: RenderRequest, timeoutMs = 20000): Promise<Buffer> {
     const target = this.renderTarget();
     if (!target) return Promise.reject(new Error("no page connected that can render"));
