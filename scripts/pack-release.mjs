@@ -4,7 +4,9 @@
 //   release/benchtop-mcp-<v>.mcpb   MCP Bundle for Claude Desktop: dist + production
 //                                   node_modules (npm ci --omit=dev), pruned, zipped
 //                                   with fixed timestamps so rebuilds are byte-identical
-//   server.json                     MCP Registry entry (npm + mcpb with fileSha256)
+//   release/server.json             MCP Registry entry (npm + mcpb with fileSha256). Not
+//                                   committed: its hash changes with every dist/ change, so
+//                                   it is copied to the repo root only at release time
 // and verifies the bundle: the official MCPB validator checks the manifest, the
 // official unpacker extracts the .mcpb, and the extracted server, started the way
 // the manifest says, must solve the stack task and render a camera image.
@@ -14,8 +16,7 @@
 // Publishing (npm publish, a GitHub release, the MCP Registry) stays a manual step.
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { crc32, deflateRawSync } from "node:zlib";
@@ -68,8 +69,10 @@ const versions = { "package.json": pkg.version, "dist/server.js VERSION": server
 if (new Set(Object.values(versions)).size !== 1) throw new Error(`version mismatch: ${JSON.stringify(versions)}`);
 const v = pkg.version;
 say(`benchtop-mcp ${v}: release artifacts in ${out}`);
-rmSync(out, { recursive: true, force: true });
+// Remove only this script's own outputs: --out may name a directory that holds other files (--out .).
+const OWN = /^(benchtop-mcp-.+\.(tgz|mcpb)|server\.json|mcpb-(stage|verify))$/;
 mkdirSync(out, { recursive: true });
+for (const f of readdirSync(out)) if (OWN.test(f)) rmSync(join(out, f), { recursive: true, force: true });
 
 // ------------------------------------------------------------ 2. npm tgz --
 const packed = JSON.parse(npm(["pack", "--pack-destination", out, "--json", "--ignore-scripts"]))[0];
@@ -231,15 +234,17 @@ const serverJson = {
 };
 if (pkg.mcpName !== MCP_NAME) throw new Error(`package.json mcpName must be ${MCP_NAME} for the registry's npm ownership check`);
 if (serverJson.description.length > 100) throw new Error("server.json description is over 100 characters");
-writeFileSync(join(root, "server.json"), JSON.stringify(serverJson, null, 2) + "\n");
-say(`json  server.json (${MCP_NAME}, npm ${pkg.name}@${v} + mcpb sha256 ${mcpbSha.slice(0, 12)}...)`);
+writeFileSync(join(out, "server.json"), JSON.stringify(serverJson, null, 2) + "\n");
+say(`json  ${relative(root, join(out, "server.json"))} (${MCP_NAME}, npm ${pkg.name}@${v} + mcpb sha256 ${mcpbSha.slice(0, 12)}...)`);
 
 // --------------------------------------------------------------- 5. verify --
 if (!flag("--no-verify")) {
   const val = npx([MCPB_TOOL, "validate", join(stage, "manifest.json")]);
   say(`check ${MCPB_TOOL} validate: ${val.ok ? "ok" : "FAILED"} (${val.text.split("\n").at(-1)})`);
   if (!val.ok) throw new Error(val.text);
-  const dir = mkdtempSync(join(tmpdir(), "benchtop-mcpb-"));
+  const dir = join(out, "mcpb-verify"); // inside release/, not the (often RAM-backed) system temp dir
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
   try {
     const un = npx([MCPB_TOOL, "unpack", mcpbPath, dir]);
     if (!un.ok) throw new Error(`mcpb unpack failed: ${un.text}`);
