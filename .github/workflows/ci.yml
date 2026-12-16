@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Linux only for now: the macOS and Windows paths are written but untested.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: committed dist/ matches src/
+        run: npm run build && git diff --exit-code -- dist/
+      # No GPU on the runner: camera renders use the runner image's Google Chrome
+      # with SwiftShader (CPU). No test needs the network or a model.
+      - name: tests (rule tests + one stdio end-to-end test)
+        run: node --test "test/*.test.*"
+        env:
+          BENCHTOP_GL: swiftshader

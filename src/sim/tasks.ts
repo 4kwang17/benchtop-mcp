@@ -1,4 +1,4 @@
-// Benchmark tasks: deterministic layouts per seed and rule-based scoring.
+// Tasks: deterministic layouts per seed and rule-based scoring.
 // Scoring reads only the objects and fixtures the layout created (recorded at
 // start), so editing the scene cannot satisfy a criterion.
 import type { World } from "./world.ts";

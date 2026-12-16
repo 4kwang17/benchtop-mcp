@@ -11,7 +11,7 @@ import { HOME_QPOS, TCP_TO_TIP } from "./sim/robot.ts";
 import { ViewerHub } from "./viewer/hub.ts";
 import { HeadlessRenderer, NO_BROWSER_HELP, openInBrowser } from "./viewer/headless.ts";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 
 const FRAME =
   "World frame: metres, origin on the plate surface at the arm's base-rotation axis; +X straight ahead of the arm, +Y to the arm's left, +Z up. The plate top is z=0.";
@@ -263,7 +263,7 @@ export function createBenchtop(opts: ServerOptions) {
 
   tool<{ camera: "overhead" | "front" | "wrist"; width?: number; height?: number; annotate?: boolean }>(
     "get_camera_view",
-    "Render a PNG from a simulated camera and return it as an image. overhead: looks straight down at the workspace (image up = +X, image right = -Y); front: faces the arm from +X; wrist: rides on the gripper looking down past the jaws. Rendered by the open viewer tab, or by a hidden headless Chromium page if none is open (needs Chrome/Chromium or `npx playwright install chromium`). annotate=true overlays object ids, a 50 mm scale bar and the axes; set false for raw pixels (perception benchmarks). Also saved to disk; the path is in the text result. Does not advance time.",
+    "Render a PNG from a simulated camera and return it as an image. overhead: looks straight down at the workspace (image up = +X, image right = -Y); front: faces the arm from +X; wrist: rides on the gripper looking down past the jaws. Rendered by the open viewer tab, or by a hidden headless Chromium page if none is open (needs Chrome/Chromium or `npx playwright install chromium`). annotate=true overlays object ids, a 50 mm scale bar and the axes; set false for raw pixels (perception tests). Also saved to disk; the path is in the text result. Does not advance time.",
     {
       camera: z.enum(["overhead", "front", "wrist"]),
       width: z.number().int().min(64).max(1280).optional().describe("pixels (default 640)"),
@@ -298,7 +298,7 @@ export function createBenchtop(opts: ServerOptions) {
 
   tool<{}>(
     "list_tasks",
-    "List the benchmark tasks. Each task resets the scene to a seeded layout and is scored by check_task.",
+    "List the tasks. Each task resets the scene to a seeded layout and is scored by check_task.",
     {},
     async () => ({ result: { tasks: tasks.list() }, summary: `${TASKS.length} tasks` }),
     true,

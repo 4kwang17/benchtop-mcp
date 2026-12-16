@@ -10,7 +10,7 @@ import { TaskRunner, TASKS } from "./sim/tasks.js";
 import { HOME_QPOS, TCP_TO_TIP } from "./sim/robot.js";
 import { ViewerHub } from "./viewer/hub.js";
 import { HeadlessRenderer, NO_BROWSER_HELP, openInBrowser } from "./viewer/headless.js";
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 const FRAME = "World frame: metres, origin on the plate surface at the arm's base-rotation axis; +X straight ahead of the arm, +Y to the arm's left, +Z up. The plate top is z=0.";
 const INSTRUCTIONS = `benchtop: a MuJoCo-simulated SO-ARM100 desk arm with a two-jaw gripper on a granite plate.
 ${FRAME}
@@ -185,7 +185,7 @@ export function createBenchtop(opts) {
         await w.wait(a.seconds);
         return { result: { time_s: +w.data.time.toFixed(3), holding: w.held }, summary: `waited ${a.seconds}s` };
     });
-    tool("get_camera_view", "Render a PNG from a simulated camera and return it as an image. overhead: looks straight down at the workspace (image up = +X, image right = -Y); front: faces the arm from +X; wrist: rides on the gripper looking down past the jaws. Rendered by the open viewer tab, or by a hidden headless Chromium page if none is open (needs Chrome/Chromium or `npx playwright install chromium`). annotate=true overlays object ids, a 50 mm scale bar and the axes; set false for raw pixels (perception benchmarks). Also saved to disk; the path is in the text result. Does not advance time.", {
+    tool("get_camera_view", "Render a PNG from a simulated camera and return it as an image. overhead: looks straight down at the workspace (image up = +X, image right = -Y); front: faces the arm from +X; wrist: rides on the gripper looking down past the jaws. Rendered by the open viewer tab, or by a hidden headless Chromium page if none is open (needs Chrome/Chromium or `npx playwright install chromium`). annotate=true overlays object ids, a 50 mm scale bar and the axes; set false for raw pixels (perception tests). Also saved to disk; the path is in the text result. Does not advance time.", {
         camera: z.enum(["overhead", "front", "wrist"]),
         width: z.number().int().min(64).max(1280).optional().describe("pixels (default 640)"),
         height: z.number().int().min(64).max(960).optional().describe("pixels (default 480)"),
@@ -214,7 +214,7 @@ export function createBenchtop(opts) {
             extra: [{ type: "image", data: png.toString("base64"), mimeType: "image/png" }],
         };
     }, true);
-    tool("list_tasks", "List the benchmark tasks. Each task resets the scene to a seeded layout and is scored by check_task.", {}, async () => ({ result: { tasks: tasks.list() }, summary: `${TASKS.length} tasks` }), true);
+    tool("list_tasks", "List the tasks. Each task resets the scene to a seeded layout and is scored by check_task.", {}, async () => ({ result: { tasks: tasks.list() }, summary: `${TASKS.length} tasks` }), true);
     tool("start_task", "Reset the scene and lay out a task (deterministic per seed). Returns the instruction, the objects and fixtures, and the full state. Then act with the other tools and call check_task.", {
         task_id: z.enum(TASKS.map((t) => t.id)).describe(TASKS.map((t) => `${t.id}: ${t.summary}`).join(" | ")),
         seed: z.number().int().min(0).max(2 ** 31).optional().describe("layout seed (default 0)"),

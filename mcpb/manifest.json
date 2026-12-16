@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "benchtop-mcp",
   "display_name": "benchtop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A robot-arm sandbox for AI agents: MuJoCo physics in an MCP server, with a live 3D viewer in your browser.",
   "long_description": "benchtop runs MuJoCo (the official WebAssembly build) inside the MCP server. The model in your client picks, places, stacks and sorts blocks with an SO-ARM100 desk arm through tools, and can score itself on four seeded tasks with check_task. Camera images come from the open viewer tab or a headless Chrome/Chromium. No LLM or network service runs inside the server.",
   "author": {
@@ -90,7 +90,7 @@
     },
     {
       "name": "list_tasks",
-      "description": "List the benchmark tasks."
+      "description": "List the tasks."
     },
     {
       "name": "start_task",

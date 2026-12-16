@@ -1,6 +1,6 @@
 {
   "name": "benchtop-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Robot-arm sandbox for AI agents: MuJoCo (WASM) physics in a Node.js MCP server, no Python or ROS, with a live Three.js viewer in your browser.",
   "mcpName": "io.github.4kwang17/benchtop-mcp",
   "type": "module",
@@ -38,9 +38,9 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/cli.js",
     "dev": "node src/cli.ts --open",
-    "test": "npm run build && node --test test/",
+    "test": "npm run build && node --test \"test/*.test.*\"",
     "demo:stack": "node examples/solve-stack.mjs",
-    "demo:record": "node scripts/record-demo.mjs",
+    "demo:record": "node scripts/record-demo.mjs --run results/2026-12-17-claude-haiku-5-5-camera/runs/stack-s0.json --gif-max-mb 3.5",
     "gen:ik": "node scripts/gen-ik-seeds.ts",
     "release:pack": "node scripts/pack-release.mjs"
   },
