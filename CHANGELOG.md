@@ -26,6 +26,7 @@ Nothing in this section has been published as a release, a tag or an npm package
 
 ### Fixed
 
+- **`@mujoco/mujoco` is pinned to exactly 4.1.0.** The `^4.1.0` range let `npx github:...` and `setup --install` (which do not read `package-lock.json`) install 4.2.0, published on 2026-12-16. Under 4.2.0, `replay --verify` failed on 39 of the 84 committed run files (the README's hero run among them, at call 10) and 3 Haiku sort episodes changed outcome, so a fresh install could not reproduce the published results. `replay` now also prints a note when a run file was recorded with another MuJoCo build. Regression test: `floating @mujoco/mujoco range broke replay --verify of the committed results`.
 - `examples/solve-stack.mjs` failed stack seeds 13 and 18: its retreat lift to z 0.09 m was out of reach above bases 0.213 m and 0.220 m out. It now falls back to the `closest_reachable` point the error returns.
 - The examples started the server with the MCP SDK's default environment, so `BENCHTOP_OUT` and `TMPDIR` never reached it and renders always went to the OS temp directory. They now pass `BENCHTOP_*` and the temp-directory variables through.
 - `scripts/record-demo.mjs` called `get_state` to find the viewer URL, which showed up as call No. 1 in the recorded notebook. It now reads the URL from the server's startup line.

@@ -1,7 +1,7 @@
 // Eval harness: recording, replay verification and scoring rules.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -63,6 +63,29 @@ test("replay --verify passes on a recorded run and names the call a changed argu
   } finally {
     await client.close();
     await bt.shutdown();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("floating @mujoco/mujoco range broke replay --verify of the committed results: pinned, and replay names a MuJoCo mismatch", { timeout: 120000 }, async () => {
+  // "^4.1.0" let npx/setup installs resolve 4.2.0, under which 39 of the 84 committed run files diverged and 3 changed outcome
+  const root = join(import.meta.dirname, "..");
+  const pinned = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).dependencies["@mujoco/mujoco"];
+  assert.match(pinned, /^\d+\.\d+\.\d+$/, `@mujoco/mujoco must be an exact version, got ${pinned}`);
+  const recorded = new Set(
+    readdirSync(join(root, "results")).flatMap((d) =>
+      readFileSync(join(root, "results", d, "results.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l).mujoco_version),
+    ),
+  );
+  assert.deepEqual([...recorded], [pinned], "the committed results were recorded with the pinned MuJoCo");
+
+  const dir = mkdtempSync(join(tmpdir(), "benchtop-mujoco-note-test-"));
+  try {
+    const other = join(dir, "other-mujoco.json");
+    writeRun(other, { ...readRun(fixture("exploit-pick_place-s1.json")), mujoco_version: "0.0.0" });
+    const r = await capture(replayMain, [other]);
+    assert.match(r.out, new RegExp(`recorded with MuJoCo 0\\.0\\.0, replayed with ${pinned.replace(/\./g, "\\.")}`));
+  } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 });

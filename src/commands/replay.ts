@@ -57,6 +57,9 @@ export async function main(argv: string[]): Promise<number> {
     if (run.node_version && major(run.node_version) !== major(rep.node_version)) {
       console.log(`note: recorded on node ${run.node_version}, replayed on ${rep.node_version}. Replays are exact only on the recording Node major: elsewhere poses can differ slightly and long contact-heavy episodes can change outcome, so --verify may flag unchanged calls and the score may differ (docs/features/eval-harness.md).`);
     }
+    if (run.mujoco_version && rep.mujoco_version && run.mujoco_version !== rep.mujoco_version) {
+      console.log(`note: recorded with MuJoCo ${run.mujoco_version}, replayed with ${rep.mujoco_version}. Another MuJoCo build changes the physics, so --verify may flag unchanged calls and the score may differ; benchtop pins @mujoco/mujoco to the version its committed results were recorded with.`);
+    }
     if (verify) {
       if (!div) console.log(`verify: all ${run.calls.length} calls match the recording`);
       else {

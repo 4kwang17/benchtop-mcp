@@ -1,13 +1,13 @@
 # Contributing to benchtop-mcp
 
-Thanks for looking. Bug reports with a seed and the exact tool calls are the most useful thing you can send: the simulation is deterministic on a given Node version, so a seed plus calls reproduces a bug exactly.
+Thanks for looking. Bug reports with a seed and the exact tool calls are the most useful thing you can send: the simulation is deterministic on a given Node major and the pinned MuJoCo build, so a seed plus calls reproduces a bug exactly.
 
 ## Set up
 
 ```sh
 git clone https://github.com/4kwang17/benchtop-mcp && cd benchtop-mcp
 npm install
-npm test                      # tsc build, then 17 tests: rule and regression tests plus one stdio end-to-end test
+npm test                      # tsc build, then 18 tests: rule and regression tests plus one stdio end-to-end test
 ```
 
 To run the tests you need a Node.js with built-in type stripping for the `.ts` tests: 22.18 or newer (the suite passed on 22.24, 24.24 and 26.15). The built server itself runs on Node 20.19+. Camera renders need a Chrome or Chromium; `npx playwright install chromium` gets one. `BENCHTOP_GL=swiftshader` forces CPU rendering, which is what CI uses.
@@ -34,7 +34,7 @@ To check:
 for f in results/*/runs/*.json; do node dist/cli.js replay "$f" --verify >/dev/null || echo "DIVERGES: $f"; done
 ```
 
-Replays are exact only on the Node major that recorded the file (26 for the committed results).
+Replays are exact only on the Node major that recorded the file (26 for the committed results) and on the same MuJoCo build. `@mujoco/mujoco` is pinned to an exact version for that reason: bumping it is a physics change, so the committed results have to be recorded again in the same pull request.
 
 ## Demo media
 

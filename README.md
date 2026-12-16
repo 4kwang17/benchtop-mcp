@@ -63,14 +63,14 @@ benchtop is the small end of that range: one npm package, physics in-process, an
 | Project (stars on 2026-12-17, `gh api`) | What it is | How benchtop differs |
 |---|---|---|
 | [robotmcp/ros-mcp-server](https://github.com/robotmcp/ros-mcp-server) (1566) | MCP bridge to ROS robots | needs ROS + rosbridge and a robot or simulator; no built-in physics, tasks or scores |
-| [robocurve/inspect-robots](https://github.com/robocurve/inspect-robots) (806) | robot eval framework | not MCP; its LLM policy needs `ANTHROPIC_API_KEY`; sims are Isaac Lab (GPU) or a 2-D task |
+| [robocurve/inspect-robots](https://github.com/robocurve/inspect-robots) (806) | robot eval framework | not MCP; its LLM policy calls a model API with your own key (Anthropic or OpenAI-compatible); sims are Isaac Lab (GPU) or a 2-D mock task |
 | [zalo/mujoco_wasm](https://github.com/zalo/mujoco_wasm) (500) | MuJoCo in the browser | demos, no agent interface or tasks |
 | [EmbodiedBench](https://github.com/EmbodiedBench/EmbodiedBench) (370) | vision manipulation benchmark for MLLMs | conda + CoppeliaSim; not an MCP server |
 | [IliaLarchenko/robot_MCP](https://github.com/IliaLarchenko/robot_MCP) (92) | MCP control of a real SO-ARM100 | needs the hardware; no simulator |
 | [Rongxuan-Zhou/mujoco-mcp-server](https://github.com/Rongxuan-Zhou/mujoco-mcp-server) (16), [agent-next/mujoco-agent](https://github.com/agent-next/mujoco-agent) (10), [sandraschi/mujoco-mcp](https://github.com/sandraschi/mujoco-mcp) (3), [LeonardoMontella/anybot](https://github.com/LeonardoMontella/anybot) (2) | MuJoCo MCP servers | Python; no seeded, scored task suite |
 | [vals-ai/robo-bench-public](https://github.com/vals-ai/robo-bench-public) (0) | camera-only robot benchmark with a Claude Code harness and re-simulation (`rbench verify`) | it already does camera-only control and re-simulated scoring, so benchtop does not claim those as new. It is Python with 180 s real-time episodes, has no licence and asks not to be redistributed |
 
-What benchtop claims is the combination: MIT, one npm package with no Python, ROS or GPU, MCP-native, replay-scored, and deterministic on one Node version. It does not claim to be first or more capable.
+What benchtop claims is the combination: MIT, one npm package with no Python, ROS or GPU, MCP-native, replay-scored, and deterministic on one Node major with the pinned MuJoCo build. It does not claim to be first or more capable.
 
 ## Quickstart
 
@@ -86,8 +86,8 @@ This copies the package into a versioned data directory (about 70 MB of npm depe
 
 On Linux the data directory is `~/.local/share/benchtop-mcp`. Measured on Linux (details in [docs/features/first-start.md](docs/features/first-start.md)):
 
-- the printed command answers `--version` in 18-21 ms;
-- the printed Claude Desktop entry, launched with `PATH=/usr/bin:/bin`, ran `initialize` in 122 ms and solved stack seed 1.
+- the printed command answers `--version` in 18-21 ms on an idle machine (about 30 ms under heavy load);
+- the printed Claude Desktop entry, launched with `PATH=/usr/bin:/bin`, ran `initialize` in 122 ms (idle) and solved stack seed 1.
 
 **Claude Code.** `setup` prints a line like this; run it once:
 
@@ -126,7 +126,7 @@ This works, but the first start clones the repository and installs the dependenc
 
 ```sh
 git clone https://github.com/4kwang17/benchtop-mcp && cd benchtop-mcp && npm install
-node examples/solve-stack.mjs --seed 3 --views                     # scripted agent, headless: 17 calls, about 1.8 s
+node examples/solve-stack.mjs --seed 3 --views                     # scripted agent, headless: 17 calls, about 1.8 s when idle
 node examples/solve-stack.mjs --server "node dist/cli.js --open"   # the same, while you watch
 node examples/solve-stack-vision.mjs --seeds 0-19                  # pixels-only agent in camera mode
 ```
@@ -195,7 +195,7 @@ benchtop-mcp eval --agent claude --model claude-haiku-5-5 --observe camera --see
 benchtop-mcp replay results/<dir>/runs/stack-s0.json --verify
 ```
 
-With a clone, run these as `node dist/cli.js eval ...`. `eval` drives your installed Claude Code (`claude -p`) under its existing login, and removes `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` from its environment. It writes `results.jsonl`, a `scorecard.md` with Wilson intervals, and one `benchtop-run/1` file per episode. An episode is void if it:
+With a clone, run these as `node dist/cli.js eval ...` (the committed `results/` are in the clone, not in the npm package). `eval` drives your installed Claude Code (`claude -p`) under its existing login, and removes `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` from its environment. It writes `results.jsonl`, a `scorecard.md` with Wilson intervals, and one `benchtop-run/1` file per episode. An episode is void if it:
 
 - edits the scene;
 - changes the task, seed or observe mode;
@@ -266,7 +266,7 @@ benchtop-mcp (Node) --- HTTP + WS on 127.0.0.1:7420 --- viewer/ (Three.js, no bu
 - **The SO-ARM100.** It is desk-sized, which suits a benchtop, and its Menagerie package is about 3 MB of STL. The Franka Panda package is about 33 MB.
 - **Collisions.** During a motion, the arm stops if it touches the bench, a fixture, or a block it is not holding, or if the held block touches a wall. The tool returns a `collision` error naming the link and the object.
 - **Turn-based time.** Physics advances only inside tool calls. While a viewer tab is connected, motions play at wall-clock speed (`BENCHTOP_SPEED` sets the factor); with no tab they run as fast as the CPU allows. The pacing only sleeps, so it should not change results, but no byte comparison of the two was recorded.
-- **Determinism.** The same seed and the same calls give the same result on the same Node.js version. Across versions they can differ. Of 84 run files recorded on Node 26.15.0, 42 diverge at some call when replayed on Node 20.19.6, and 2 of them (long, contact-heavy camera episodes) end with a different success. The likely cause is `Math.pow`; see [Limitations](#limitations).
+- **Determinism.** The same seed and the same calls give the same result on the same Node.js major and the same MuJoCo build. Across Node versions they can differ. Of 84 run files recorded on Node 26.15.0, 42 diverge at some call when replayed on Node 20.19.6, and 2 of them (long, contact-heavy camera episodes) end with a different success. The likely cause is `Math.pow`; see [Limitations](#limitations). MuJoCo builds differ more: with `@mujoco/mujoco` 4.2.0 (published 2026-12-16), 39 of the 84 diverge and 3 Haiku sort episodes change outcome. So `package.json` pins `@mujoco/mujoco` to exactly 4.1.0, the version every committed run was recorded with, and `replay` prints a note when the versions differ.
 
 ## Browsers
 
@@ -314,7 +314,7 @@ Subcommands: `benchtop-mcp setup`, `benchtop-mcp eval` and `benchtop-mcp replay`
 - **Small workspace, top-down grasps only.** The SO-ARM100 has 5 DoF, so `move_arm_to` always points the gripper straight down. Use `set_joints` for anything else.
 - **Not real time.** Time stops between calls. Nothing moves while the agent is "thinking", which helps reproducibility, but it is not a real-time control test.
 - **Thin agent evidence.** One model (claude-haiku-5-5), 5 seeds per task, one sample per seed. Model-to-model discrimination is unmeasured.
-- **Replays are exact only on the recording Node major.** A tested patch that replaces `t ** n` in the motion profile with multiplications makes all 84 committed run files exact across Node 20 and 26. It also shifts the physics slightly, so every committed run would need recording again. That waits for a maintainer decision.
+- **Replays are exact only on the recording Node major** (and MuJoCo build, which is pinned). A tested patch that replaces `t ** n` in the motion profile with multiplications makes all 84 committed run files exact across Node 20 and 26. It also shifts the physics slightly, so every committed run would need recording again. That waits for a maintainer decision.
 - **Misleading sort detail.** When a `sort_by_colour` block rests on the wall of its own bin, its criterion detail reads `in bin_red (wrong bin)`. Pass/fail and score are correct. The wording fix waits for the same re-recording.
 - **Annotations have no depth test.** In state mode with `annotate: true` (the default there), a label can be drawn over an arm part that hides the object. Camera-mode images never carry labels.
 - **Camera images need a browser.** You need the viewer tab or a Chromium-based browser for the headless page; the first headless render takes a few seconds to start the browser.
@@ -325,10 +325,10 @@ Subcommands: `benchtop-mcp setup`, `benchtop-mcp eval` and `benchtop-mcp replay`
 
 ```sh
 npm install
-npm test                 # tsc -> dist/, then 17 tests (rule and regression tests, one stdio end-to-end test); Node >= 22.18
+npm test                 # tsc -> dist/, then 18 tests (rule and regression tests, one stdio end-to-end test); Node >= 22.18
 npm run demo:record      # re-render docs/demo.gif and docs/camera-*.png from the Haiku run file
 npm run release:pack     # npm tarball, .mcpb bundle and server.json under release/ (gitignored); publishes nothing
-node src/cli.ts --open   # run from source (Node >= 23.6 strips types natively)
+node src/cli.ts --open   # run from source (Node >= 22.18 strips types natively)
 ```
 
 `dist/` is committed so `npx github:...` needs no build step, and CI checks it matches `src/`. The MCP Registry `server.json` is generated by `release:pack` rather than committed, because it pins the `.mcpb` file's SHA-256, and that changes with every build. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
@@ -351,7 +351,7 @@ node src/cli.ts --open   # run from source (Node >= 23.6 strips types natively)
 - 과제: `pick_place`, `stack`, `sort_by_colour`, `wall_transfer`. `observe: "camera"`로 시작하면 물체 좌표를 숨기고 카메라 이미지만으로 풀게 합니다.
 - 점수는 에이전트가 보고한 값이 아니라, 기록된 호출을 새 서버에서 재생해 다시 계산한 값입니다. 과제 중 `spawn_object`/`remove_object`는 `task_active`로 거부됩니다(0.1.0에서는 이걸로 팔을 움직이지 않고 만점을 받을 수 있었습니다).
 - 측정 결과(2026-12-17, Claude Code 2.1.349): claude-haiku-5-5는 state 모드 20/20(95% CI 84-100%), camera 모드 16/20(58-92%)이었습니다. state 모드는 포화 상태이고, camera 모드도 에피소드 20개로는 모델을 구분한다고 말할 수 없습니다. 모델 순위를 매기는 벤치마크라고 주장하지 않습니다.
-- 같은 시드와 같은 호출은 **같은 Node.js 버전에서** 같은 결과를 냅니다. Node 20과 26 사이에서는 기록 84개 중 42개가 어딘가에서 달라졌습니다.
+- 같은 시드와 같은 호출은 **같은 Node.js 메이저 버전과 같은 MuJoCo 빌드에서** 같은 결과를 냅니다. Node 20과 26 사이에서는 기록 84개 중 42개가 어딘가에서 달라졌습니다. MuJoCo 4.2.0에서는 39개가 달라지고 3개의 결과가 바뀌었기 때문에 `@mujoco/mujoco`를 4.1.0으로 고정했습니다.
 - 카메라 이미지는 뷰어 탭이나 Chrome/Chromium이 필요합니다(`npx playwright install chromium`).
 - 서버 안에서 LLM이나 유료 API를 호출하지 않습니다. 코드는 MIT, 팔 모델은 MuJoCo Menagerie의 Apache-2.0 자산입니다.
 
@@ -363,6 +363,6 @@ node src/cli.ts --open   # run from source (Node >= 23.6 strips types natively)
 - タスク: `pick_place`・`stack`・`sort_by_colour`・`wall_transfer`。`observe: "camera"` で始めると物体の座標を隠し、カメラ画像だけで解かせます。
 - スコアはエージェントの自己申告ではなく、記録された呼び出しを新しいサーバーで再生して計算し直した値です。タスク中の `spawn_object`/`remove_object` は `task_active` で拒否されます(0.1.0 ではこれでアームを動かさずに満点が取れました)。
 - 計測結果(2026-12-17、Claude Code 2.1.349): claude-haiku-5-5 は state モードで 20/20(95% CI 84-100%)、camera モードで 16/20(58-92%)。state モードは飽和しており、camera モードも 20 エピソードではモデルを区別できるとは言えません。モデルを順位付けるベンチマークだとは主張しません。
-- 同じシードと同じ呼び出しは、**同じ Node.js バージョンでは**同じ結果になります。Node 20 と 26 の間では、記録 84 件のうち 42 件がどこかで食い違いました。
+- 同じシードと同じ呼び出しは、**同じ Node.js メジャーバージョンと同じ MuJoCo ビルドでは**同じ結果になります。Node 20 と 26 の間では、記録 84 件のうち 42 件がどこかで食い違いました。MuJoCo 4.2.0 では 39 件が食い違い 3 件の成否が変わったため、`@mujoco/mujoco` を 4.1.0 に固定しています。
 - カメラ画像にはビューアのタブか Chrome/Chromium が必要です(`npx playwright install chromium`)。
 - サーバー内で LLM や有料 API は呼びません。コードは MIT、アームのモデルは MuJoCo Menagerie の Apache-2.0 アセットです。
