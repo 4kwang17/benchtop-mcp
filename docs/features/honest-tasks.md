@@ -55,6 +55,8 @@ node examples/solve-stack-vision.mjs --seeds 3 --overlay o.png # one episode, it
 
 It needs a Chrome/Chromium for the camera renders, the same as `get_camera_view` (`npx playwright install chromium` if none is found).
 
+Every `get_camera_view` also saves its PNG, by default under the OS temp directory (`/tmp/benchtop-mcp` on Linux). The examples start the server with the MCP SDK's default environment, so a `BENCHTOP_OUT` set in your shell does not reach it. At 1280×960 each overhead PNG is about 2 MB, and 100 episodes leave about 400 MB there. To put them elsewhere, pass the directory to the server: `--server "node dist/cli.js --port 0 --out renders"` (checked on seed 3: both PNGs landed in the given directory).
+
 ## The claim, and what it is not
 
 **Falsifiable claim.** On `81ece71`, `check_task` returns `success: true` with no arm motion: delete the task block and respawn it inside the target zone. After this change:
