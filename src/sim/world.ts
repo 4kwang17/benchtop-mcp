@@ -84,6 +84,11 @@ export class World {
   lastTarget: { pos: Vec3; yaw: number } | null = null;
   /** cumulative counters since the last reset (used by task scoring) */
   metrics = { collisions: 0, wallTouches: 0, drops: 0 };
+  /**
+   * "camera": a camera-only task is running, so state() reports objects without
+   * poses and collision messages omit the contact point. reset() returns to "state".
+   */
+  observe: "state" | "camera" = "state";
   workspace = { rmin: 0.1, rmax: 0.27, zmin: TCP_TO_TIP + 0.002, yawRange: 110, samples: [] as { z: number; rmin: number; rmax: number }[] };
 
   private roles: GeomRole[] = [];
@@ -273,6 +278,7 @@ export class World {
     this.held = null;
     this.lastTarget = null;
     this.metrics = { collisions: 0, wallTouches: 0, drops: 0 };
+    this.observe = "state";
     this.compile(true);
     const d = this.data;
     for (let i = 0; i < 5; i++) {
@@ -546,7 +552,7 @@ export class World {
         tcp: { x: r4(tcp.pos[0]), y: r4(tcp.pos[1]), z: r4(tcp.pos[2]), yaw_deg: r1(tcp.yaw * DEG), pointing_down: tcp.tilt < 5 * RAD },
         gripper: { opening_m: r4(this.opening()), holding: this.held },
       },
-      objects: this.objectReport(),
+      objects: this.observe === "camera" ? [...this.objects.values()].map((o) => ({ id: o.id, shape: o.shape, color: o.color, size_m: o.size.map(r4), held: this.held === o.id })) : this.objectReport(),
       fixtures: [...this.fixtures.values()].map((fx) => ({ id: fx.id, kind: fx.kind, label: fx.label, color: fx.color, pos: fx.pos.map(r4), size_m: fx.size.map(r4), yaw_deg: r1(fx.yaw * DEG) })),
       contacts: [...pairs.entries()].map(([k, f]) => ({ pair: k, force_n: r1(f) })),
     };
@@ -620,15 +626,16 @@ export class World {
     for (const c of this.contacts(0.6) as (ContactInfo & { g1: number; g2: number })[]) {
       for (const [ga, gb] of [[c.g1, c.g2], [c.g2, c.g1]]) {
         const ra = this.roles[ga], rb = this.roles[gb];
-        const at = `at (${r3(c.pos[0])}, ${r3(c.pos[1])}, ${r3(c.pos[2])})`;
+        // the contact point would locate the object, so camera mode leaves it out
+        const at = this.observe === "camera" ? "" : ` at (${r3(c.pos[0])}, ${r3(c.pos[1])}, ${r3(c.pos[2])})`;
         if (ra.kind === "robot") {
-          if (rb.kind === "bench") return `${this.roleName(ga)} hit the bench ${at}`;
-          if (rb.kind === "fixture") return `${this.roleName(ga)} hit ${rb.fixture} "${rb.id}" ${at}`;
-          if (rb.kind === "object" && rb.id !== this.held && c.force > 1.5) return `${this.roleName(ga)} hit object "${rb.id}" ${at}`;
+          if (rb.kind === "bench") return `${this.roleName(ga)} hit the bench${at}`;
+          if (rb.kind === "fixture") return `${this.roleName(ga)} hit ${rb.fixture} "${rb.id}"${at}`;
+          if (rb.kind === "object" && rb.id !== this.held && c.force > 1.5) return `${this.roleName(ga)} hit object "${rb.id}"${at}`;
         }
         if (ra.kind === "object" && ra.id === this.held && rb.kind === "fixture" && rb.fixture === "wall") {
           this.metrics.wallTouches++;
-          return `held object "${ra.id}" hit wall "${rb.id}" ${at}`;
+          return `held object "${ra.id}" hit wall "${rb.id}"${at}`;
         }
       }
     }
