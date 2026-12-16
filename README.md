@@ -50,7 +50,7 @@ claude mcp add benchtop -- npx -y github:4kwang17/benchtop-mcp --open
 }
 ```
 
-`--open` opens the viewer in your browser (Chrome preferred) when the server starts. Leave it out to run headless; the `open_viewer` tool can open the viewer later. The first `npx` run installs about 80 MB of npm packages (MuJoCo WASM, three.js, playwright-core). It downloads no browser.
+`--open` opens the viewer in your browser (Chrome preferred) when the server starts. Leave it out to run headless; the `open_viewer` tool can open the viewer later. The first `npx` run installs about 80 MB of npm packages (MuJoCo WASM, three.js, playwright-core). It downloads no browser. On a slow connection that first start can outlast your client's startup timeout; running `npx -y github:4kwang17/benchtop-mcp --version` once in a terminal pre-installs it.
 
 Then ask your agent, for example:
 
