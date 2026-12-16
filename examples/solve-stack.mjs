@@ -62,7 +62,13 @@ export async function solveStack(client, { seed = 3, views = false, log = consol
   await call("move_arm_to", { x: base.pos[0], y: base.pos[1], z: clearZ, yaw_deg: gripYaw(base.yaw_deg) });
   await call("move_arm_to", { x: base.pos[0], y: base.pos[1], z: placeZ, yaw_deg: gripYaw(base.yaw_deg), speed: 0.05 });
   await call("gripper", { action: "open", width });
-  await call("move_arm_to", { x: base.pos[0], y: base.pos[1], z: 0.09, yaw_deg: gripYaw(base.yaw_deg) });
+  // lift clear. Top-down reach at z 0.09 is only about 0.13-0.20 m from the base axis, so for a
+  // base further out the lift is refused: take the closest reachable point the error suggests
+  await call("move_arm_to", { x: base.pos[0], y: base.pos[1], z: 0.09, yaw_deg: gripYaw(base.yaw_deg) }).catch((e) => {
+    const p = e.body?.closest_reachable;
+    if (e.body?.error !== "unreachable" || !p) throw e;
+    return call("move_arm_to", { x: p[0], y: p[1], z: p[2], yaw_deg: gripYaw(base.yaw_deg) });
+  });
   // park to the arm's left so the stack is in plain view
   await call("move_arm_to", { x: 0.1, y: 0.15, z: 0.085 });
   await call("wait", { seconds: 0.5 });
