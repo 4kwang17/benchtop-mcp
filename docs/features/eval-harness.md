@@ -132,6 +132,18 @@ The fix belongs in `src/sim/world.ts`, outside this package. Applying it changes
 
 The default render matches the unmodified `81ece71` script within 0.1% (GIF) and 1.1% (MP4) in the same session. Against the committed hero it is 9.4% shorter, and its GIF is 10.4% and its MP4 10.0% larger. The original script is just as far off today, so the gap comes from the session (frame timing), not from this branch. The Haiku render above was left outside the repo for the README owner; nothing under `docs/` except this page and its 50 KB image was changed.
 
+## Core baseline, before and after
+
+`node examples/solve-stack.mjs --seed 3 --views` (with `--server "node dist/cli.js --out <scratch>"` so renders stay out of `/tmp`), each run under the shared job lock, timed inside it:
+
+| Tree | Result | Wall (load) |
+|---|---|---|
+| `c3ce2a0`, before the merge | success, score 1, 17 call lines, offset 0.82 mm | 1.85, 1.89, 1.84 s (4.38) |
+| `b747451`, after merging honest-tasks and first-start | the same lines; `check_task` adds `"observe": "state"` | 4.46 s (Chrome cold, 2.71), 1.84, 1.83 s (2.65) |
+| `0fcfdd7`, after this package | identical to the line above | 4.40 s (cold, 1.26), 1.84, 1.79 s (1.48) |
+
+`npm test` on the final tree, run once: 17/17 pass (the 3 eval tests among them), 8.30 s of tests, 8.67 s with the build (load 1.35). `test/eval.test.mjs` still has 3 cases, and no dependency was added.
+
 ## What is new, and what is not
 
 **Claim (falsifiable).** One command gives a per-task success table with Wilson 95% intervals for Claude Code on a laptop: no GPU, no API key, the existing subscription login. Every score is re-derived by replaying the recorded calls in a fresh server, on the Node version that recorded them. Runs that edit the scene, change the task, seed or observe mode, or call `start_task` twice are void. Measured above: 84/84 replays exact, 40/40 Haiku episodes isolated, the exploit fixture voided.
