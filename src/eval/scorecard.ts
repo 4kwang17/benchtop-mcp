@@ -14,6 +14,8 @@ export interface ResultLine {
   live_success: boolean | null;
   replay_matches: boolean;
   first_divergence: { index: number; name: string } | null;
+  /** metrics.observe of the replayed check_task (null when it failed or a pre-observe build served it) */
+  check_observe?: string | null;
   calls: number;
   camera_views: number;
   collisions: number | null;
@@ -110,6 +112,8 @@ export function renderScorecard(lines: ResultLine[], meta: ScorecardMeta): strin
   }
   if (meta.invocation) out.push(`- invocation: \`${meta.invocation}\``);
   if (meta.dropped_env.length) out.push(`- removed from the CLI's environment (names only): ${meta.dropped_env.join(", ")}`);
+  const obsMatch = lines.filter((l) => l.check_observe === l.observe).length;
+  out.push(`- replayed check_task reports metrics.observe equal to the requested mode: ${obsMatch}/${lines.length} episodes`);
   out.push("");
 
   const cl = lines.filter((l) => l.claude);

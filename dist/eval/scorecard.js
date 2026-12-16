@@ -52,6 +52,8 @@ export function renderScorecard(lines, meta) {
         out.push(`- invocation: \`${meta.invocation}\``);
     if (meta.dropped_env.length)
         out.push(`- removed from the CLI's environment (names only): ${meta.dropped_env.join(", ")}`);
+    const obsMatch = lines.filter((l) => l.check_observe === l.observe).length;
+    out.push(`- replayed check_task reports metrics.observe equal to the requested mode: ${obsMatch}/${lines.length} episodes`);
     out.push("");
     const cl = lines.filter((l) => l.claude);
     if (cl.length) {

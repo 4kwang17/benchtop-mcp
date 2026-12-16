@@ -44,8 +44,10 @@ replaying each episode's recorded tool calls in a fresh server.
   --transcripts DIR         also save each episode's raw stream-json output there
   --claude-bin PATH         Claude Code executable (default: claude on PATH)
 
-Nothing is sent to an API from here: --agent claude runs your installed CLI,
-with ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN removed from its environment.`;
+This command calls no model API itself. --agent claude runs your installed
+Claude Code CLI under its existing login, with ANTHROPIC_API_KEY and
+ANTHROPIC_AUTH_TOKEN removed from its environment, so it cannot fall back to
+per-token API billing. --agent scripted uses no model at all.`;
 
 interface Options {
   agent: "claude" | "scripted";
@@ -112,6 +114,7 @@ function parse(argv: string[]): Options | string {
       return (e as Error).message;
     }
   }
+  if (o.agent === "scripted" && o.observe === "camera") return "the scripted policies read object poses, so they need --observe state (examples/solve-stack-vision.mjs is a pixels-only stack reference)";
   if (!(o.timeoutS > 0)) return "--timeout must be a positive number of seconds";
   if (o.budget !== null && !(o.budget > 0)) return "--max-budget-usd must be positive (or none)";
   return o;
@@ -296,6 +299,7 @@ export async function main(argv: string[]): Promise<number> {
       live_success: s.live_success,
       replay_matches: s.replay_matches,
       first_divergence: s.first_divergence ? { index: s.first_divergence.index, name: s.first_divergence.name } : null,
+      check_observe: typeof s.check?.metrics?.observe === "string" ? s.check.metrics.observe : null,
       calls: s.calls,
       camera_views: s.camera_views,
       collisions: s.collisions,
