@@ -21,7 +21,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { caller } from "./solve-stack.mjs";
+import { caller, serverEnv } from "./solve-stack.mjs";
 import { decodePng, encodePng } from "./lib/png.mjs";
 import { components, foreground, hsv, hueDistance, meanHue, minAreaRect, pinhole } from "./lib/vision.mjs";
 
@@ -186,7 +186,7 @@ const quantile = (xs, q) => {
 function connect(serverCmd, name) {
   const [cmd, ...args] = serverCmd.split(" ");
   const client = new Client({ name, version: "1.0.0" });
-  return client.connect(new StdioClientTransport({ command: cmd, args, stderr: "ignore" })).then(() => client);
+  return client.connect(new StdioClientTransport({ command: cmd, args, env: serverEnv(), stderr: "ignore" })).then(() => client);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -20,7 +20,7 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } 
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { solveStack, caller } from "../examples/solve-stack.mjs";
+import { solveStack } from "../examples/solve-stack.mjs";
 import { findBrowsers } from "../dist/viewer/headless.js";
 import { CallRecorder, tapTransport } from "../dist/record/tap.js";
 import { readRun } from "../dist/record/runfile.js";
@@ -43,14 +43,24 @@ const transport = new StdioClientTransport({
   command: process.execPath,
   args: [join(root, "dist", "cli.js"), "--port", "7460"],
   env: { ...process.env, BENCHTOP_OUT: join(work, "views") },
-  stderr: "inherit",
+  stderr: "pipe",
+});
+// The viewer URL comes from the server's startup line on stderr, not from a tool
+// call, so the notebook in the video lists only the agent's own calls.
+const viewerUrl = new Promise((ok, fail) => {
+  let buf = "";
+  transport.stderr.on("data", (d) => {
+    process.stderr.write(d);
+    buf += d;
+    const m = buf.match(/viewer at (http:\/\/127\.0\.0\.1:\d+\/)/);
+    if (m) ok(m[1]);
+  });
+  setTimeout(() => fail(new Error("the server printed no viewer URL within 60 s")), 60000).unref();
 });
 const recorder = new CallRecorder();
 const client = new Client({ name: "record-demo", version: "1.0.0" });
 await client.connect(run ? tapTransport(transport, recorder.sink) : transport);
-const call = caller(client, () => {});
-const { body: first } = await call("get_state");
-const url = first.viewer.url;
+const url = await viewerUrl;
 
 const browser = findBrowsers()[0];
 if (!browser) throw new Error("no Chromium found; run `npx playwright install chromium`");
@@ -67,7 +77,6 @@ const startOffset = (Date.now() - t0) / 1000;
 /** Replay a run file's calls (failed ones too) and compare each result with the recording. */
 async function replayRun() {
   const images = {};
-  recorder.calls.length = 0; // forget the get_state above
   for (const c of run.calls) {
     try {
       const [name, args] = replayable(c.name, c.args); // open_viewer would open a window: swapped for list_tasks

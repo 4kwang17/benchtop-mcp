@@ -9,7 +9,7 @@
 // open viewer tab, or headless Chrome/Chromium). Add --open to the server
 // command to watch it live: --server "node dist/cli.js --open"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { StdioClientTransport, getDefaultEnvironment } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -78,6 +78,17 @@ export async function solveStack(client, { seed = 3, views = false, log = consol
   return { score, images };
 }
 
+/**
+ * Environment for a server started by these examples. The MCP SDK passes only a
+ * short allow-list (HOME, PATH, ...) to a stdio server, so without this a
+ * BENCHTOP_OUT or TMPDIR set in your shell never reached it and every render
+ * landed in the OS temp directory.
+ */
+export function serverEnv() {
+  const keep = Object.entries(process.env).filter(([k]) => k.startsWith("BENCHTOP_") || ["TMPDIR", "TEMP", "TMP"].includes(k));
+  return { ...getDefaultEnvironment(), ...Object.fromEntries(keep) };
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");
   const arg = (name, dflt) => {
@@ -85,7 +96,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     return i >= 0 ? process.argv[i + 1] : dflt;
   };
   const [cmd, ...cmdArgs] = arg("--server", `node ${join(root, "dist", "cli.js")}`).split(" ");
-  const transport = new StdioClientTransport({ command: cmd, args: cmdArgs, stderr: "inherit" });
+  const transport = new StdioClientTransport({ command: cmd, args: cmdArgs, env: serverEnv(), stderr: "inherit" });
   const client = new Client({ name: "solve-stack", version: "1.0.0" });
   await client.connect(transport);
   const { tools } = await client.listTools();

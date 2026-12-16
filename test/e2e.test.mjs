@@ -1,8 +1,7 @@
 // End-to-end smoke test: the built server over stdio with the official SDK client.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -31,8 +30,10 @@ test("stdio server: lists tools, solves the stack task, renders a camera view", 
     const img = res.content.find((c) => c.type === "image");
     assert.equal(img.mimeType, "image/png");
     const meta = JSON.parse(res.content.find((c) => c.type === "text").text);
-    const probe = execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", meta.saved_to]).toString().trim();
-    assert.equal(probe, "320,240");
+    // the saved file is a PNG of the requested size (IHDR width and height, no ffprobe needed)
+    const png = readFileSync(meta.saved_to);
+    assert.equal(png.subarray(1, 4).toString("latin1"), "PNG");
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [320, 240]);
   } finally {
     await client.close();
     rmSync(out, { recursive: true, force: true });
