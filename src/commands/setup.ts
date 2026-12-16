@@ -60,8 +60,11 @@ function parse(argv: string[]): Opts | number {
       return 0;
     } else if (a === "--install") o.install = true;
     else if (a === "--install-dir" || a.startsWith("--install-dir=")) {
+      // a missing value must not fall back to resolve("") = the current directory
+      const dir = val("--install-dir");
+      if (!dir || dir.startsWith("-")) return usageError(`--install-dir needs a directory, got ${dir === undefined ? "nothing" : JSON.stringify(dir)}`);
       o.install = true;
-      o.installDir = resolve(val("--install-dir") ?? "");
+      o.installDir = resolve(dir);
     } else if (a === "--write" || a.startsWith("--write=")) {
       const c = val("--write") as Client;
       if (!CLIENTS.includes(c)) return usageError(`--write takes one of ${CLIENTS.join(", ")}, got ${c}`);

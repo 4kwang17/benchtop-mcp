@@ -119,6 +119,10 @@ test("subcommands dispatch to commands/<name>.js; a missing one is a clear error
     const setup = spawnSync(process.execPath, [cli, "setup", "--help"], { encoding: "utf8" });
     assert.equal(setup.status, 0);
     assert.match(setup.stdout, /--install/);
+    // bug: `setup --install-dir` with no value installed into the current directory
+    const noDir = spawnSync(process.execPath, [cli, "setup", "--install-dir"], { cwd: dir, encoding: "utf8" });
+    assert.equal(noDir.status, 2);
+    assert.match(noDir.stderr, /--install-dir needs a directory/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
