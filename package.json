@@ -2,6 +2,7 @@
   "name": "benchtop-mcp",
   "version": "0.1.0",
   "description": "Zero-install robot arm sandbox for AI agents: MuJoCo (WASM) physics in an MCP server, live Three.js viewer in your browser.",
+  "mcpName": "io.github.4kwang17/benchtop-mcp",
   "type": "module",
   "license": "MIT",
   "author": "Kwanghee Choi",
@@ -40,7 +41,8 @@
     "test": "npm run build && node --test test/",
     "demo:stack": "node examples/solve-stack.mjs",
     "demo:record": "node scripts/record-demo.mjs",
-    "gen:ik": "node scripts/gen-ik-seeds.ts"
+    "gen:ik": "node scripts/gen-ik-seeds.ts",
+    "release:pack": "node scripts/pack-release.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

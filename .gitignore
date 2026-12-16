@@ -1,6 +1,9 @@
 node_modules/
 .venv/
 *.tgz
+*.mcpb
+# release artifacts (npm run release:pack)
+release/
 # renders, recordings and caches
 renders/
 out/
